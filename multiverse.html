@@ -201,7 +201,29 @@
 
     <!-- VIDEO -->
     <div class="tc" id="t-video">
-        <div class="info">🎬 Sahnani yozing. Har bir qator alohida sahna.</div>
+<div class="info">🎬 BLIP Videos — AI ssenariy va sahna rejalashtirish studiyasi. Bu bosqichda video fayl emas, video yaratishga tayyor ssenariy tayyorlanadi.</div>
+        <div class="card" id="blipVideoDirector">
+            <h2 style="font-size:18px;margin-bottom:10px">✨ Video Creator + AI Director</h2>
+            <label class="lbl" for="bvTopic">Video mavzusi</label>
+            <textarea id="bvTopic" maxlength="1200" placeholder="Masalan: Python dasturlashni 30 soniyada tushuntir..."></textarea>
+            <div class="ac-grid">
+              <div><label class="lbl" for="bvFormat">Format</label><select id="bvFormat"><option value="9:16">9:16 — Shorts / Reels</option><option value="16:9">16:9 — YouTube</option><option value="1:1">1:1 — Square</option></select></div>
+              <div><label class="lbl" for="bvLanguage">Til</label><select id="bvLanguage"><option>O‘zbekcha</option><option>English</option><option>Русский</option><option>Tojikcha</option></select></div>
+              <div><label class="lbl" for="bvDuration">Davomiyligi</label><select id="bvDuration"><option value="15">15 soniya</option><option value="30" selected>30 soniya</option><option value="60">60 soniya</option><option value="120">2 daqiqa</option></select></div>
+              <div><label class="lbl" for="bvStyle">Uslub</label><select id="bvStyle"><option>Cinematic</option><option>Realistic</option><option>Animation</option><option>Technology</option><option>Documentary</option></select></div>
+            </div>
+            <button class="btn" id="bvGenerate" type="button">🎥 AI Director — ssenariy yaratish</button>
+            <p id="bvStatus" class="ac-status" role="status" aria-live="polite"></p>
+            <div id="bvResult" class="result" hidden><div class="result-title">🎬 Tayyor ssenariy</div><pre id="bvOutput" class="result-text" style="white-space:pre-wrap;font:inherit"></pre><button class="btn btn-gold" id="bvCopy" type="button">📋 Ssenariyni nusxalash</button></div>
+        </div>
+        <div class="section-title">AI Director vositalari</div>
+        <div class="features">
+          <div class="feature"><b>📝 Script Writer</b><span>Hook, diktor matni va yakuniy chaqiriq.</span></div>
+          <div class="feature"><b>🎞 Storyboard</b><span>Sahnalar va davomiylik ketma-ketligi.</span></div>
+          <div class="feature"><b>📷 Camera Planner</b><span>Kadr, kamera harakati va tasvir promptlari.</span></div>
+        </div>
+        <div class="info">Haqiqiy AI video generatsiyasi, ovoz, montaj va loyiha kutubxonasi keyingi bosqichlarda ulanadi.</div>
+                <div class="info">🎬 Sahnani yozing. Har bir qator alohida sahna.</div>
         <div class="card">
             <textarea id="vtext" placeholder="Salom, Ustoz! 👋&#10;&#10;Rahmat! 💛"></textarea>
             <label class="lbl">🎨 Rang uslubi</label>
