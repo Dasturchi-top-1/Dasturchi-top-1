@@ -1,0 +1,189 @@
+(function () {
+  "use strict";
+  const STORAGE_KEY = "blip_language";
+  const LANGS = ["uz", "en", "tg", "ru"];
+  const labels = { uz: "O‘zbekcha", en: "English", tg: "Тоҷикӣ", ru: "Русский" };
+  const dict = {
+    "Blip Portal | Kirish": ["Blip Portal | Sign in", "Blip Portal | Вуруд", "Blip Portal | Вход"],
+    "Blip Portal": ["Blip Portal", "Blip Portal", "Blip Portal"],
+    "Google yoki GitHub hisobingiz bilan kiring. Ism va parol kerak emas.": ["Sign in with Google or GitHub. No username or password needed.", "Бо Google ё GitHub ворид шавед. Ном ва рамз лозим нест.", "Войдите через Google или GitHub. Имя и пароль не нужны."],
+    "Google bilan kirish": ["Continue with Google", "Ворид шудан бо Google", "Войти через Google"],
+    "GitHub bilan kirish": ["Continue with GitHub", "Ворид шудан бо GitHub", "Войти через GitHub"],
+    "Telegram bilan kirish": ["Continue with Telegram", "Ворид шудан бо Telegram", "Войти через Telegram"],
+    "🤖 Sun'iy Intellekt sifatida kirish": ["🤖 Sign in as an AI", "🤖 Ҳамчун зеҳни сунъӣ ворид шавед", "🤖 Войти как ИИ"],
+    "Men haqimda": ["About me", "Дар бораи ман", "Обо мне"],
+    "Blip — yosh dasturchi va BLIP Multiverse asoschisi": ["Blip — young developer and founder of BLIP Multiverse", "Блип — барномасози ҷавон ва асосгузори BLIP Multiverse", "Блип — молодой разработчик и основатель BLIP Multiverse"],
+    "Salom! Men Blip 👋": ["Hello! I'm Blip 👋", "Салом! Ман Блип 👋", "Привет! Я Блип 👋"],
+    "Dasturlash tillari": ["Programming languages", "Забонҳои барномасозӣ", "Языки программирования"],
+    "Men foydalanadigan texnologiyalar": ["Technologies I use", "Технологияҳое, ки истифода мебарам", "Технологии, которые я использую"],
+    "Loyihalarim": ["My projects", "Лоиҳаҳои ман", "Мои проекты"],
+    "Saytimizdan foydalanish haqida": ["Using this website", "Дар бораи истифодаи сомона", "Об использовании сайта"],
+    "Hurmat bilan, Blip.": ["Best regards, Blip.", "Бо эҳтиром, Блип.", "С уважением, Блип."],
+    "BLIP MULTIVERSE": ["BLIP MULTIVERSE", "BLIP MULTIVERSE", "BLIP MULTIVERSE"],
+    "AI o'yinlar va qidiruv tizimi": ["AI games and search tools", "Бозиҳои AI ва ҷустуҷӯ", "AI-игры и поиск"],
+    "🏠 Bosh": ["🏠 Home", "🏠 Асосӣ", "🏠 Главная"],
+    "🔎 Qidiruv": ["🔎 Search", "🔎 Ҷустуҷӯ", "🔎 Поиск"],
+    "🎭 Turing": ["🎭 Turing", "🎭 Тюринг", "🎭 Тьюринг"],
+    "🌙 Dream": ["🌙 Dream", "🌙 Хоб", "🌙 Сон"],
+    "⏰ Time": ["⏰ Time", "⏰ Вақт", "⏰ Время"],
+    "🎲 World": ["🎲 World", "🎲 Ҷаҳон", "🎲 Мир"],
+    "⚔️ Sud": ["⚔️ Debate", "⚔️ Баҳс", "⚔️ Дебаты"],
+    "🎬 Video": ["🎬 Video", "🎬 Видео", "🎬 Видео"],
+    "🎵 Musiqa": ["🎵 Music", "🎵 Мусиқӣ", "🎵 Музыка"],
+    "🔥 Free Fire": ["🔥 Free Fire", "🔥 Free Fire", "🔥 Free Fire"],
+    "🚘 Car AI": ["🚘 Car AI", "🚘 Car AI", "🚘 Car AI"],
+    "Blip Video Studio": ["Blip Video Studio", "Blip Video Studio", "Blip Video Studio"],
+    "AI yordamida professional videolar yarating.": ["Create professional videos with AI.", "Бо ёрии AI видеоҳои касбӣ созед.", "Создавайте профессиональные видео с помощью ИИ."],
+    "Reverse Turing Test": ["Reverse Turing Test", "Санҷиши баръакси Тюринг", "Обратный тест Тьюринга"],
+    "Sen AI bo'lib o'yna, AI odam bo'lib o'yna.": ["Play as an AI, while AI plays as a human.", "Шумо нақши AI-ро гиред, AI нақши инсонро.", "Вы играете роль ИИ, а ИИ — человека."],
+    "Dream Journal": ["Dream Journal", "Дафтари хоб", "Дневник снов"],
+    "Tushingizni yozing. AI rasm chizadi.": ["Describe your dream. AI will analyze it and create an image.", "Хобатонро нависед. AI онро таҳлил карда, тасвир месозад.", "Опишите сон. ИИ проанализирует его и создаст изображение."],
+    "Time Machine": ["Time Machine", "Мошини вақт", "Машина времени"],
+    "Istalgan yilga sayohat qiling.": ["Travel to any year.", "Ба ҳар сол сафар кунед.", "Путешествуйте в любой год."],
+    "One-Button World": ["One-Button World", "Ҷаҳони яктугмаӣ", "Мир одной кнопки"],
+    "Bitta tugma. Har bosganda yangi dunyo.": ["One button. A new world with every click.", "Як тугма. Бо ҳар пахш ҷаҳони нав.", "Одна кнопка. Новый мир при каждом нажатии."],
+    "AI Sud Majlisi": ["AI Debate", "Маҳфили баҳси AI", "Суд ИИ"],
+    "Advokat, Prokuror, Hakam.": ["Defender, challenger, and judge.", "Ҳимоятгар, айбдоркунанда ва довар.", "Защитник, обвинитель и судья."],
+    "Musiqa yuklash": ["Upload music", "Бор кардани мусиқӣ", "Загрузка музыки"],
+    "Artist, qo'shiq va YouTube.": ["Artist, song, and YouTube.", "Ҳунарманд, суруд ва YouTube.", "Исполнитель, песня и YouTube."],
+    "Free Fire sozlamalari": ["Free Fire settings", "Танзимоти Free Fire", "Настройки Free Fire"],
+    "AI telefon uchun optimal sozlama beradi.": ["AI suggests suitable settings for your phone.", "AI барои телефони шумо танзимоти мувофиқ пешниҳод мекунад.", "ИИ подберёт подходящие настройки для телефона."],
+    "Blip AI Arena": ["Blip AI Arena", "Blip AI Arena", "Blip AI Arena"],
+    "OpenRouter va Gemini javoblarini solishtiring va ovoz bering.": ["Compare OpenRouter and Gemini responses and vote.", "Ҷавобҳои OpenRouter ва Gemini-ро муқоиса карда, овоз диҳед.", "Сравнивайте ответы OpenRouter и Gemini и голосуйте."],
+    "Avtomobillarni o‘rganing, 3D sxematik tuzilishini ko‘ring va taqqoslang.": ["Explore cars, view schematic 3D structures, and compare them.", "Мошинҳоро омӯзед, сохтори схемавии 3D-ро бинед ва муқоиса кунед.", "Изучайте автомобили, смотрите схематичную 3D-структуру и сравнивайте."],
+    "🔎 Blip Search": ["🔎 Blip Search", "🔎 Blip Search", "🔎 Blip Search"],
+    "Internetdan DuckDuckGo orqali qidiring.": ["Search the web with DuckDuckGo.", "Дар интернет бо DuckDuckGo ҷустуҷӯ кунед.", "Ищите в интернете с помощью DuckDuckGo."],
+    "🔍 Qidirish": ["🔍 Search", "🔍 Ҷустуҷӯ", "🔍 Искать"],
+    "Yuborish": ["Send", "Фиристодан", "Отправить"],
+    "🌙 Tahlil qilish": ["🌙 Analyze", "🌙 Таҳлил кардан", "🌙 Анализировать"],
+    "⏰ Sayohat": ["⏰ Travel", "⏰ Сафар", "⏰ Путешествие"],
+    "🎲 YANGI DUNYO": ["🎲 NEW WORLD", "🎲 ҶАҲОНИ НАВ", "🎲 НОВЫЙ МИР"],
+    "⚔️ Sud majlisini boshlash": ["⚔️ Start debate", "⚔️ Оғози баҳс", "⚔️ Начать дебаты"],
+    "Video mavzusi": ["Video topic", "Мавзӯи видео", "Тема видео"],
+    "Format": ["Format", "Формат", "Формат"],
+    "Til": ["Language", "Забон", "Язык"],
+    "O‘zbekcha": ["Uzbek", "Тоҷикӣ", "Узбекский"],
+    "Tojikcha": ["Tajik", "Тоҷикӣ", "Таджикский"],
+    "Davomiyligi": ["Duration", "Давомнокӣ", "Длительность"],
+    "Uslub": ["Style", "Услуб", "Стиль"],
+    "🎥 AI Director — ssenariy yaratish": ["🎥 AI Director — create a script", "🎥 AI Director — сохтани сенария", "🎥 AI Director — создать сценарий"],
+    "🎬 Tayyor ssenariy": ["🎬 Generated script", "🎬 Сенарияи омода", "🎬 Готовый сценарий"],
+    "📋 Ssenariyni nusxalash": ["📋 Copy script", "📋 Нусхабардории сенария", "📋 Скопировать сценарий"],
+    "AI Director vositalari": ["AI Director tools", "Асбобҳои AI Director", "Инструменты AI Director"],
+    "📝 Script Writer": ["📝 Script Writer", "📝 Муаллифи сенария", "📝 Автор сценария"],
+    "🎞 Storyboard": ["🎞 Storyboard", "🎞 Раскадровка", "🎞 Раскадровка"],
+    "📷 Camera Planner": ["📷 Camera Planner", "📷 Банақшагири камера", "📷 Планировщик камеры"],
+    "🎬 Sahnani yozing. Har bir qator alohida sahna.": ["🎬 Write scenes, one per line.", "🎬 Саҳнаҳоро нависед, ҳар сатр як саҳна.", "🎬 Запишите сцены, каждую с новой строки."],
+    "🎨 Rang uslubi": ["🎨 Color theme", "🎨 Ранги услуб", "🎨 Цветовая тема"],
+    "🌙 Dark": ["🌙 Dark", "🌙 Торик", "🌙 Тёмная"],
+    "✨ Gold": ["✨ Gold", "✨ Тиллоӣ", "✨ Золотая"],
+    "💙 Blue": ["💙 Blue", "💙 Кабуд", "💙 Синяя"],
+    "⏱ Har bir sahna (soniya)": ["⏱ Seconds per scene", "⏱ Сония барои ҳар саҳна", "⏱ Секунд на сцену"],
+    "🎬 Videoni yasash": ["🎬 Create video", "🎬 Сохтани видео", "🎬 Создать видео"],
+    "📥 Videoni yuklab olish": ["📥 Download video", "📥 Боргирии видео", "📥 Скачать видео"],
+    "🎵 Artist ismi + qo'shiq nomi. YouTube link avtomatik topiladi!": ["🎵 Artist + song title. YouTube link is found automatically!", "🎵 Номи ҳунарманд + суруд. Пайванди YouTube худкор ёфт мешавад!", "🎵 Исполнитель + название песни. Ссылка YouTube найдётся автоматически!"],
+    "🎤 Artist ismi *": ["🎤 Artist name *", "🎤 Номи ҳунарманд *", "🎤 Имя исполнителя *"],
+    "👤 Familiyasi (ixtiyoriy)": ["👤 Surname (optional)", "👤 Насаб (ихтиёрӣ)", "👤 Фамилия (необязательно)"],
+    "🎵 Qo'shiq nomi (ixtiyoriy)": ["🎵 Song title (optional)", "🎵 Номи суруд (ихтиёрӣ)", "🎵 Название песни (необязательно)"],
+    "🎧 Audio fayl *": ["🎧 Audio file *", "🎧 Файли аудио *", "🎧 Аудиофайл *"],
+    "⬆️ Yuklash va YouTube qidirish": ["⬆️ Upload and search YouTube", "⬆️ Бор кардан ва ҷустуҷӯ дар YouTube", "⬆️ Загрузить и найти на YouTube"],
+    "🔥 Telefoningizga mos Free Fire sozlamalarini AI orqali oling": ["🔥 Get Free Fire settings tailored to your phone with AI", "🔥 Бо AI танзимоти Free Fire-ро барои телефони худ гиред", "🔥 Подберите настройки Free Fire для телефона с помощью ИИ"],
+    "🔍 Telefonimni avtomatik aniqlash": ["🔍 Detect my phone automatically", "🔍 Телефони маро худкор муайян кунед", "🔍 Автоматически определить телефон"],
+    "📱 Telefon modeli": ["📱 Phone model", "📱 Модели телефон", "📱 Модель телефона"],
+    "💾 RAM (GB)": ["💾 RAM (GB)", "💾 RAM (ГБ)", "💾 ОЗУ (ГБ)"],
+    "🎯 O'yin uslubi": ["🎯 Play style", "🎯 Услуби бозӣ", "🎯 Стиль игры"],
+    "⚡ Tez o'yin": ["⚡ Fast play", "⚡ Бозии тез", "⚡ Быстрая игра"],
+    "🎯 Mergan": ["🎯 Sniper", "🎯 Тирандоз", "🎯 Снайпер"],
+    "⚖️ Balans": ["⚖️ Balanced", "⚖️ Мувозинат", "⚖️ Баланс"],
+    "🤖 AI orqali sozlamalarni olish": ["🤖 Get AI settings", "🤖 Гирифтани танзимоти AI", "🤖 Получить настройки ИИ"],
+    "Avtomobil nomini kiriting. Mehmonlar uchun 3 ta so‘rov; hisobga kirgan foydalanuvchilar uchun qidiruv limiti yo‘q. Taqqoslash ham bitta so‘rov hisoblanadi.": ["Enter a car name. Guests get 3 searches; signed-in users have no search limit. A comparison counts as one search.", "Номи мошинро ворид кунед. Меҳмонон 3 ҷустуҷӯ доранд; барои корбарони воридшуда маҳдудият нест. Муқоиса як ҷустуҷӯ ҳисоб мешавад.", "Введите название автомобиля. Гостям доступны 3 поиска; у вошедших пользователей лимита нет. Сравнение считается одним поиском."],
+    "🚗 Birinchi avtomobil": ["🚗 First car", "🚗 Мошини аввал", "🚗 Первый автомобиль"],
+    "⚖️ Taqqoslash uchun ikkinchi avtomobil (ixtiyoriy)": ["⚖️ Second car to compare (optional)", "⚖️ Мошини дуюм барои муқоиса (ихтиёрӣ)", "⚖️ Второй автомобиль для сравнения (необязательно)"],
+    "⏳ Imkoniyatlar tekshirilmoqda...": ["⏳ Checking available searches...", "⏳ Имкониятҳо санҷида мешаванд...", "⏳ Проверяем доступные запросы..."],
+    "🔍 O‘rganish va taqqoslash": ["🔍 Explore and compare", "🔍 Омӯзиш ва муқоиса", "🔍 Изучить и сравнить"],
+    "🧩 3D avtomobil tuzilishi": ["🧩 3D car structure", "🧩 Сохтори 3D-и мошин", "🧩 3D-структура автомобиля"],
+    "Interaktiv umumiy o‘quv sxemasi. Bu tanlangan avtomobilning aniq CAD modeli emas.": ["Interactive educational schematic. This is not an exact CAD model of the selected car.", "Нақшаи интерактивии омӯзишӣ. Ин модели дақиқи CAD-и мошини интихобшуда нест.", "Интерактивная учебная схема. Это не точная CAD-модель выбранного автомобиля."],
+    "🔄 3D ko‘rinishni aylantirish": ["🔄 Rotate 3D view", "🔄 Гардиши намуди 3D", "🔄 Повернуть 3D-вид"],
+    "🧩 Qismlarni ajratib ko‘rsatish": ["🧩 Separate parts", "🧩 Ҷудо нишон додани қисмҳо", "🧩 Разделить детали"],
+    "Qismni tanlang — vazifasi shu yerda ko‘rsatiladi.": ["Select a part to see its function here.", "Қисмро интихоб кунед — вазифааш ин ҷо нишон дода мешавад.", "Выберите деталь — здесь появится её назначение."],
+    "Boshqa": ["Other", "Дигар", "Другое"],
+    "Veb-sayt": ["Website", "Сомона", "Веб-сайт"],
+    "Android ilova": ["Android app", "Барномаи Android", "Приложение Android"],
+    "Telegram bot": ["Telegram bot", "Боти Telegram", "Telegram-бот"],
+    "Python dastur": ["Python program", "Барномаи Python", "Программа на Python"],
+    "Dvigatel": ["Engine", "Муҳаррик", "Двигатель"],
+    "Transmissiya": ["Transmission", "Интиқоли ҳаракат", "Трансмиссия"],
+    "Shassi": ["Chassis", "Шасси", "Шасси"],
+    "G‘ildiraklar": ["Wheels", "Чархҳо", "Колёса"],
+    "Radiator": ["Radiator", "Радиатор", "Радиатор"],
+    "Musiqa yo'q": ["No music", "Мусиқӣ нест", "Музыки нет"]
+  };
+
+  function getLanguage() {
+    try {
+      const value = localStorage.getItem(STORAGE_KEY) || "uz";
+      return LANGS.includes(value) ? value : "uz";
+    } catch (_) { return "uz"; }
+  }
+  function translateText(value, lang) {
+    const key = value.replace(/\s+/g, " ").trim();
+    const entry = dict[key];
+    if (!entry) return value;
+    const translated = entry[LANGS.indexOf(lang) - 1];
+    return translated || value;
+  }
+  function translateNode(node, lang) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      const original = node.nodeValue;
+      const next = translateText(original, lang);
+      if (next !== original) node.nodeValue = next;
+      return;
+    }
+    if (node.nodeType !== Node.ELEMENT_NODE) return;
+    if (node.matches("script,style,svg,code,pre")) return;
+    for (const attr of ["placeholder", "title", "aria-label"]) {
+      if (node.hasAttribute(attr)) {
+        const value = node.getAttribute(attr);
+        const next = translateText(value, lang);
+        if (next !== value) node.setAttribute(attr, next);
+      }
+    }
+    for (const child of node.childNodes) translateNode(child, lang);
+  }
+  function applyLanguage(lang) {
+    if (!LANGS.includes(lang)) lang = "uz";
+    document.documentElement.lang = lang;
+    document.title = translateText("Blip Portal | Kirish", lang);
+    translateNode(document.body, lang);
+    const select = document.getElementById("blip-language-select");
+    if (select) select.value = lang;
+    document.dispatchEvent(new CustomEvent("blip:languagechange", { detail: { language: lang } }));
+  }
+  function install() {
+    const host = document.createElement("div");
+    host.id = "blip-language-control";
+    host.innerHTML = '<label for="blip-language-select">🌐</label><select id="blip-language-select" aria-label="Choose language"><option value="uz">O‘zbekcha</option><option value="en">English</option><option value="tg">Тоҷикӣ</option><option value="ru">Русский</option></select>';
+    const style = document.createElement("style");
+    style.textContent = '#blip-language-control{position:fixed;z-index:9999;top:10px;right:10px;display:flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid rgba(165,180,252,.35);border-radius:12px;background:rgba(10,12,30,.94);box-shadow:0 5px 18px #0005;color:#fff;font:13px system-ui}#blip-language-control select{max-width:125px;margin:0;padding:7px 24px 7px 8px;border:1px solid #44466c;border-radius:8px;background:#11142a;color:#fff;font:inherit}#blip-language-control label{font-size:15px}body{padding-top:42px!important}';
+    document.head.appendChild(style);
+    document.body.appendChild(host);
+    const select = host.querySelector("select");
+    select.value = getLanguage();
+    select.addEventListener("change", function () {
+      try { localStorage.setItem(STORAGE_KEY, select.value); } catch (_) {}
+      applyLanguage(select.value);
+    });
+    const observer = new MutationObserver(function (records) {
+      const lang = getLanguage();
+      for (const record of records) {
+        if (record.type === "characterData") translateNode(record.target, lang);
+        else for (const node of record.addedNodes) translateNode(node, lang);
+      }
+    });
+    observer.observe(document.body, { childList: true, characterData: true, subtree: true });
+    applyLanguage(getLanguage());
+  }
+  window.BLIP_I18N = { getLanguage, applyLanguage };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", install, { once: true });
+  else install();
+})();
