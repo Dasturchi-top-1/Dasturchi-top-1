@@ -190,7 +190,7 @@
     "72 ta bepul so‘rov limiti tugadi. Davom etish uchun Google yoki GitHub hisobingiz bilan kiring.": ["Your 72 free requests are used. Sign in with Google or GitHub to continue.", "72 дархости ройгон ба охир расид. Барои идома бо Google ё GitHub ворид шавед.", "Лимит в 72 бесплатных запроса исчерпан. Войдите через Google или GitHub, чтобы продолжить."],
     "Kirish sessiyasi tugagan yoki yaroqsiz. Google yoki GitHub orqali qayta kiring.": ["Your sign-in session expired or is invalid. Sign in again with Google or GitHub.", "Сессияи воридшавӣ ба охир расид ё нодуруст аст. Бо Google ё GitHub дубора ворид шавед.", "Сессия входа истекла или недействительна. Войдите снова через Google или GitHub."],
     "Google bilan kirish": ["Continue with Google", "Ворид шудан бо Google", "Войти через Google"],
-    "GitHub bilan kirish": ["Continue with GitHub", "Ворид шудан бо GitHub", "Войти через GitHub"]
+    "GitHub bilan kirish": ["Continue with GitHub", "Ворид шудан бо Google", "Войти через GitHub"],
     "ENTERING A NEW WORLD": ["ENTERING A NEW WORLD","ВОРИД БА ҶАҲОНИ НАВ","ВХОД В НОВЫЙ МИР"],
     "BLIP PORTAL · FLIGHT SEQUENCE": ["BLIP PORTAL · FLIGHT SEQUENCE","BLIP PORTAL · ПАРВОЗИ ПАЙДАРПАЙ","BLIP PORTAL · ПОСЛЕДОВАТЕЛЬНОСТЬ ПОЛЁТА"],
     "1. Quyidagi maxfiy kalitni nusxalang. 2. Botga": ["1. Copy the secret key below. 2. Send it to the bot as:","1. Калиди махфии зерро нусхабардорӣ кунед. 2. Ба бот чунин фиристед:","1. Скопируйте секретный ключ ниже. 2. Отправьте боту в таком виде:"],
