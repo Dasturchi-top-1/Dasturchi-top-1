@@ -163,6 +163,31 @@
     "000000": ["000000", "000000", "000000"]
 ,
     "Musiqa yo'q": ["No music", "Мусиқӣ нест", "Музыки нет"]
+    "BLIP buyurtma yordamchisi": ["BLIP order assistant", "Ёрдамчии фармоиши BLIP", "Помощник заказов BLIP"],
+    "Talablaringizni kiriting. Buyurtma faqat pastdagi tugmani bosganingizdan keyin yuboriladi.": ["Enter your requirements. The order is sent only after you press the button below.", "Талаботи худро ворид кунед. Фармоиш танҳо баъди пахши тугмаи зер фиристода мешавад.", "Укажите требования. Заказ отправится только после нажатия кнопки ниже."],
+    "Qanday xizmat kerak?": ["What service do you need?", "Кадом хизмат лозим аст?", "Какая услуга вам нужна?"],
+    "Loyiha nomi": ["Project name", "Номи лоиҳа", "Название проекта"],
+    "Loyiha tafsilotlari": ["Project details", "Тафсилоти лоиҳа", "Описание проекта"],
+    "Aloqa (ixtiyoriy)": ["Contact (optional)", "Тамос (ихтиёрӣ)", "Контакт (необязательно)"],
+    "Buyurtmani yuborish": ["Submit order", "Фиристодани фармоиш", "Отправить заказ"],
+    "Bekor qilish": ["Cancel", "Бекор кардан", "Отмена"],
+    "Yuborilmoqda…": ["Sending…", "Фиристода мешавад…", "Отправка…"],
+    "Buyurtma yuborish uchun avval Google yoki GitHub orqali saytga kiring.": ["Please sign in with Google or GitHub before submitting an order.", "Пеш аз фиристодани фармоиш бо Google ё GitHub ворид шавед.", "Войдите через Google или GitHub, прежде чем отправлять заказ."],
+    "Buyurtmangiz qabul qilindi.": ["Your order has been received.", "Фармоиши шумо қабул шуд.", "Ваш заказ принят."],
+    "Buyurtma saqlanmadi.": ["The order could not be saved.", "Фармоиш сабт нашуд.", "Не удалось сохранить заказ."],
+    "Buyurtma yuborilmadi. Keyinroq urinib ko‘ring.": ["The order was not sent. Please try again later.", "Фармоиш фиристода нашуд. Баъдтар кӯшиш кунед.", "Заказ не отправлен. Попробуйте позже."],
+    "Qayta yuborish": ["Try again", "Аз нав фиристодан", "Повторить отправку"],
+    "Black AI o‘ylamoqda…": ["Black AI is thinking…", "Black AI фикр мекунад…", "Black AI думает…"],
+    "Javob vaqti tugadi. Qayta urinib ko‘ring.": ["The response timed out. Please try again.", "Вақти ҷавоб ба охир расид. Аз нав кӯшиш кунед.", "Время ожидания ответа истекло. Попробуйте снова."],
+    "Tarmoq bilan aloqa uzildi. Internetni tekshiring.": ["Network connection lost. Check your internet connection.", "Пайвасти шабака қатъ шуд. Интернетро санҷед.", "Соединение потеряно. Проверьте интернет."],
+    "AI javob bera olmadi. Birozdan keyin qayta urinib ko‘ring.": ["AI could not respond. Please try again shortly.", "AI ҷавоб дода натавонист. Каме баъдтар кӯшиш кунед.", "ИИ не смог ответить. Попробуйте немного позже."],
+    "Sessiya holati tekshirilmoqda": ["Checking session status", "Вазъи сессия санҷида мешавад", "Проверка состояния сессии"],
+    "Server bilan aloqa kutilmoqda": ["Waiting for server connection", "Интизори пайвастшавӣ ба сервер", "Ожидание соединения с сервером"],
+    "Hisob ulangan · bepul limit qo‘llanmaydi": ["Account connected · no free limit", "Ҳисоб пайваст аст · маҳдудияти ройгон нест", "Аккаунт подключён · бесплатного лимита нет"],
+    "72 ta bepul so‘rov limiti tugadi. Davom etish uchun Google yoki GitHub hisobingiz bilan kiring.": ["Your 72 free requests are used. Sign in with Google or GitHub to continue.", "72 дархости ройгон ба охир расид. Барои идома бо Google ё GitHub ворид шавед.", "Лимит в 72 бесплатных запроса исчерпан. Войдите через Google или GitHub, чтобы продолжить."],
+    "Kirish sessiyasi tugagan yoki yaroqsiz. Google yoki GitHub orqali qayta kiring.": ["Your sign-in session expired or is invalid. Sign in again with Google or GitHub.", "Сессияи воридшавӣ ба охир расид ё нодуруст аст. Бо Google ё GitHub дубора ворид шавед.", "Сессия входа истекла или недействительна. Войдите снова через Google или GitHub."],
+    "Google bilan kirish": ["Continue with Google", "Ворид шудан бо Google", "Войти через Google"],
+    "GitHub bilan kirish": ["Continue with GitHub", "Ворид шудан бо GitHub", "Войти через GitHub"]
   };
 
   function getLanguage() {
