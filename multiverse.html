@@ -347,7 +347,7 @@ async function aiCall(prompt, sys) {
             method: 'POST',
             headers: authHeaders(),
             credentials: 'include',
-            body: JSON.stringify({ message: prompt, systemPrompt: sys }),
+            body: JSON.stringify({ message: prompt, systemPrompt: sys, language: (window.BLIP_I18N ? window.BLIP_I18N.getLanguage() : (localStorage.getItem("blip_language") || "uz")) }),
             signal: controller.signal
         });
         clearTimeout(timeoutId);
@@ -527,6 +527,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
     <script src="./orders.js" defer></script>
     <script src="./credits.js" defer></script>
+    <script src="./blip-i18n.js" defer></script>
     <script src="./black-ai.js" defer></script>
     <script src="./account-center.js" defer></script>
     <script src="./blip-videos.js" defer></script>
