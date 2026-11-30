@@ -162,7 +162,7 @@
     "Telegram login maxfiy kaliti": ["Telegram login secret key", "Калиди махфии воридшавии Telegram", "Секретный ключ входа Telegram"],
     "000000": ["000000", "000000", "000000"]
 ,
-    "Musiqa yo'q": ["No music", "Мусиқӣ нест", "Музыки нет"]
+    "Musiqa yo'q": ["No music", "Мусиқӣ нест", "Музыки нет"],
     "BLIP buyurtma yordamchisi": ["BLIP order assistant", "Ёрдамчии фармоиши BLIP", "Помощник заказов BLIP"],
     "Talablaringizni kiriting. Buyurtma faqat pastdagi tugmani bosganingizdan keyin yuboriladi.": ["Enter your requirements. The order is sent only after you press the button below.", "Талаботи худро ворид кунед. Фармоиш танҳо баъди пахши тугмаи зер фиристода мешавад.", "Укажите требования. Заказ отправится только после нажатия кнопки ниже."],
     "Qanday xizmat kerak?": ["What service do you need?", "Кадом хизмат лозим аст?", "Какая услуга вам нужна?"],
