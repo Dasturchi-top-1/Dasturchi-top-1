@@ -143,6 +143,25 @@
     "Admin paroli": ["Admin password", "Рамзи админ", "Пароль администратора"],
     "Admin kirishi": ["Admin sign in", "Воридшавии админ", "Вход администратора"]
 ,
+
+    "BMW M5 2024": ["BMW M5 2024", "BMW M5 2024", "BMW M5 2024"],
+    "Mercedes-AMG E 63": ["Mercedes-AMG E 63", "Mercedes-AMG E 63", "Mercedes-AMG E 63"],
+    "Admin ismi": ["Admin username", "Номи админ", "Имя администратора"],
+    "Admin paroli": ["Admin password", "Рамзи админ", "Пароль администратора"],
+    "Nimani qidirmoqchisiz?": ["What would you like to search for?", "Чиро ҷустуҷӯ кардан мехоҳед?", "Что вы хотите найти?"],
+    "AI bo'lib javob yozing...": ["Write your answer as an AI...", "Ҷавоби худро ҳамчун AI нависед...", "Напишите ответ от имени ИИ..."],
+    "Tushingizni yozing...": ["Describe your dream...", "Хобатонро нависед...", "Опишите свой сон..."],
+    "1900": ["1900", "1900", "1900"],
+    "Dushanbe": ["Dushanbe", "Душанбе", "Душанбе"],
+    "Masalan: Python dasturlashni 30 soniyada tushuntir...": ["Example: explain Python in 30 seconds...", "Масалан: Python-ро дар 30 сония фаҳмонед...", "Например: объясни Python за 30 секунд..."],
+    "Ozoda": ["Ozoda", "Озода", "Озода"],
+    "Nazarova": ["Nazarova", "Назарова", "Назарова"],
+    "Bahor keldi": ["Spring has arrived", "Баҳор омад", "Наступила весна"],
+    "Redmi Note 12": ["Redmi Note 12", "Redmi Note 12", "Redmi Note 12"],
+    "8": ["8", "8", "8"],
+    "Telegram login maxfiy kaliti": ["Telegram login secret key", "Калиди махфии воридшавии Telegram", "Секретный ключ входа Telegram"],
+    "000000": ["000000", "000000", "000000"]
+,
     "Musiqa yo'q": ["No music", "Мусиқӣ нест", "Музыки нет"]
   };
 
