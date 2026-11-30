@@ -63,7 +63,7 @@
     "Video mavzusi": ["Video topic", "Мавзӯи видео", "Тема видео"],
     "Format": ["Format", "Формат", "Формат"],
     "Til": ["Language", "Забон", "Язык"],
-    "O‘zbekcha": ["Uzbek", "Тоҷикӣ", "Узбекский"],
+    "O‘zbekcha": ["Uzbek", "Ӯзбекӣ", "Узбекский"],
     "Tojikcha": ["Tajik", "Тоҷикӣ", "Таджикский"],
     "Davomiyligi": ["Duration", "Давомнокӣ", "Длительность"],
     "Uslub": ["Style", "Услуб", "Стиль"],
