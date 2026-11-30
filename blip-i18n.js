@@ -20,6 +20,7 @@
     "Saytimizdan foydalanish haqida": ["Using this website", "Дар бораи истифодаи сомона", "Об использовании сайта"],
     "Hurmat bilan, Blip.": ["Best regards, Blip.", "Бо эҳтиром, Блип.", "С уважением, Блип."],
     "BLIP MULTIVERSE": ["BLIP MULTIVERSE", "BLIP MULTIVERSE", "BLIP MULTIVERSE"],
+    "Blip Multiverse": ["Blip Multiverse", "Blip Multiverse", "Blip Multiverse"],
     "AI o'yinlar va qidiruv tizimi": ["AI games and search tools", "Бозиҳои AI ва ҷустуҷӯ", "AI-игры и поиск"],
     "🏠 Bosh": ["🏠 Home", "🏠 Асосӣ", "🏠 Главная"],
     "🔎 Qidiruv": ["🔎 Search", "🔎 Ҷустуҷӯ", "🔎 Поиск"],
@@ -132,20 +133,26 @@
     const translated = entry[LANGS.indexOf(lang) - 1];
     return translated || value;
   }
+  const originalText = new WeakMap();
+  const originalAttrs = new WeakMap();
   function translateNode(node, lang) {
     if (node.nodeType === Node.TEXT_NODE) {
-      const original = node.nodeValue;
+      if (!originalText.has(node)) originalText.set(node, node.nodeValue);
+      const original = originalText.get(node);
       const next = translateText(original, lang);
-      if (next !== original) node.nodeValue = next;
+      if (next !== node.nodeValue) node.nodeValue = next;
       return;
     }
     if (node.nodeType !== Node.ELEMENT_NODE) return;
     if (node.matches("script,style,svg,code,pre")) return;
     for (const attr of ["placeholder", "title", "aria-label"]) {
       if (node.hasAttribute(attr)) {
-        const value = node.getAttribute(attr);
-        const next = translateText(value, lang);
-        if (next !== value) node.setAttribute(attr, next);
+        let saved = originalAttrs.get(node);
+        if (!saved) { saved = {}; originalAttrs.set(node, saved); }
+        if (!(attr in saved)) saved[attr] = node.getAttribute(attr);
+        const original = saved[attr];
+        const next = translateText(original, lang);
+        if (next !== node.getAttribute(attr)) node.setAttribute(attr, next);
       }
     }
     for (const child of node.childNodes) translateNode(child, lang);
@@ -153,13 +160,14 @@
   function applyLanguage(lang) {
     if (!LANGS.includes(lang)) lang = "uz";
     document.documentElement.lang = lang;
-    document.title = translateText("Blip Portal | Kirish", lang);
+    document.title = translateText(document.body.dataset.originalTitle || document.title, lang);
     translateNode(document.body, lang);
     const select = document.getElementById("blip-language-select");
     if (select) select.value = lang;
     document.dispatchEvent(new CustomEvent("blip:languagechange", { detail: { language: lang } }));
   }
   function install() {
+    document.body.dataset.originalTitle = document.title;
     const host = document.createElement("div");
     host.id = "blip-language-control";
     host.innerHTML = '<label for="blip-language-select">🌐</label><select id="blip-language-select" aria-label="Choose language"><option value="uz">O‘zbekcha</option><option value="en">English</option><option value="tg">Тоҷикӣ</option><option value="ru">Русский</option></select>';
