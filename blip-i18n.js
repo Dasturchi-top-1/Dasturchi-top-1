@@ -117,6 +117,32 @@
     "Shassi": ["Chassis", "Шасси", "Шасси"],
     "G‘ildiraklar": ["Wheels", "Чархҳо", "Колёса"],
     "Radiator": ["Radiator", "Радиатор", "Радиатор"],
+
+    "Nimani qidirmoqchisiz?": ["What would you like to search for?", "Чиро ҷустуҷӯ кардан мехоҳед?", "Что вы хотите найти?"],
+    "AI bo'lib javob yozing...": ["Write your answer as an AI...", "Ҷавоби худро ҳамчун AI нависед...", "Напишите ответ от имени ИИ..."],
+    "Tushingizni yozing...": ["Describe your dream...", "Хобатонро нависед...", "Опишите свой сон..."],
+    "Mavzu (AI bilan do'stlashish kerakmi?)": ["Topic (Should people be friends with AI?)", "Мавзӯъ (Оё бо AI дӯст шудан лозим аст?)", "Тема (Нужно ли дружить с ИИ?)"],
+    "Masalan: Python dasturlashni 30 soniyada tushuntir...": ["Example: explain Python in 30 seconds...", "Масалан: Python-ро дар 30 сония фаҳмонед...", "Например: объясни Python за 30 секунд..."],
+    "BLIP Black AI yordamchisi": ["BLIP Black AI assistant", "Ёрдамчии BLIP Black AI", "Помощник BLIP Black AI"],
+    "Yopish": ["Close", "Пӯшидан", "Закрыть"],
+    "Bepul sessiya tekshirilmoqda…": ["Checking free session…", "Санҷиши сессияи ройгон…", "Проверка бесплатной сессии…"],
+    "Sayt haqida": ["About the site", "Дар бораи сомона", "О сайте"],
+    "Loyiha g‘oyasi": ["Project idea", "Ғояи лоиҳа", "Идея проекта"],
+    "Savolingizni yozing…": ["Type your question…", "Саволи худро нависед…", "Введите свой вопрос…"],
+    "Black AI ni ochish": ["Open Black AI", "Кушодани Black AI", "Открыть Black AI"],
+    "Black AI ni yopish": ["Close Black AI", "Пӯшидани Black AI", "Закрыть Black AI"],
+    "Black AI o‘ylamoqda…": ["Black AI is thinking…", "Black AI фикр мекунад…", "Black AI думает…"],
+    "Javoblar xato bo‘lishi mumkin — muhim ma’lumotlarni tekshiring.": ["Answers may be inaccurate — verify important information.", "Ҷавобҳо метавонанд хато бошанд — маълумоти муҳимро санҷед.", "Ответы могут быть неточными — проверяйте важную информацию."],
+    "Samolyot uzoqdan yaqinlashmoqda. Ovoz tugmasi orqali effektni yoqing.": ["The aircraft is approaching from a distance. Turn on the sound effect with the sound button.", "Ҳавопаймо аз дур наздик мешавад. Бо тугмаи садо эффектро фаъол кунед.", "Самолёт приближается издалека. Включите звуковой эффект кнопкой звука."],
+    "🔊 Ovoz va qayta parvoz": ["🔊 Sound and replay flight", "🔊 Садо ва парвози такрорӣ", "🔊 Звук и повторный пролёт"],
+    "Sayt bergan maxfiy kalit (10 daqiqa amal qiladi)": ["Secret key provided by the site (valid for 10 minutes)", "Калиди махфии сомона (10 дақиқа эътибор дорад)", "Секретный ключ сайта (действует 10 минут)"],
+    "📋 Kalitni nusxalash": ["📋 Copy key", "📋 Нусхабардории калид", "📋 Скопировать ключ"],
+    "🤖 @blip_login_panel_bot ni ochish": ["🤖 Open @blip_login_panel_bot", "🤖 Кушодани @blip_login_panel_bot", "🤖 Открыть @blip_login_panel_bot"],
+    "Kodni tasdiqlash": ["Verify code", "Тасдиқи рамз", "Подтвердить код"],
+    "Admin ismi": ["Admin username", "Номи админ", "Имя администратора"],
+    "Admin paroli": ["Admin password", "Рамзи админ", "Пароль администратора"],
+    "Admin kirishi": ["Admin sign in", "Воридшавии админ", "Вход администратора"]
+,
     "Musiqa yo'q": ["No music", "Мусиқӣ нест", "Музыки нет"]
   };
 
