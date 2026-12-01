@@ -6,6 +6,17 @@
 <meta name="theme-color" content="#070b18">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://saytim-uchun.onrender.com; base-uri 'self'; object-src 'none'">
 <title>BLIP VIDEO STUDIO</title>
+<script>
+(function(){
+  document.documentElement.style.visibility="hidden";
+  const token=sessionStorage.getItem("blip_jwt");
+  if(!token){location.replace("./index.html");return;}
+  fetch("https://saytim-uchun.onrender.com/api/me",{headers:{Authorization:"Bearer "+token},cache:"no-store"})
+    .then(async r=>{if(r.status===401){sessionStorage.removeItem("blip_jwt");sessionStorage.removeItem("blip_role");location.replace("./index.html");return null;}if(!r.ok)throw new Error("Server "+r.status);return r.json();})
+    .then(d=>{if(!d)return;if(d.authenticated&&d.role==="admin"){location.replace("./admin_video_studio.html");return;}location.replace("./multiverse.html");})
+    .catch(()=>{document.documentElement.style.visibility="visible";document.body.innerHTML="<main style='max-width:600px;margin:15vh auto;padding:24px;color:white;font-family:system-ui'><h2>Admin tekshiruvi bajarilmadi</h2><p>Serverga ulanib bo‘lmadi. Keyinroq qayta urinib ko‘ring.</p><a href='index.html'>Portalga qaytish</a></main>";});
+})();
+</script>
 <style>
 :root{color-scheme:dark;--bg:#070b18;--panel:#111a2d;--panel2:#17243b;--line:#293b59;--txt:#eef4ff;--muted:#9aabc5;--cyan:#55dfff;--violet:#9b83ff;--green:#53e0a5;--red:#ff7777}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#17234a 0,transparent 40%),var(--bg);color:var(--txt);font:15px system-ui,Segoe UI,sans-serif}
