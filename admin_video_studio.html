@@ -45,6 +45,12 @@ button{cursor:pointer;font:inherit}.primary{width:100%;padding:14px;margin-top:1
 <video id="mp4preview" controls playsinline style="display:none;width:100%;max-height:520px;margin-top:14px;border-radius:12px;background:#000"></video>
 <div class="actions"><a id="mp4download" href="#" target="_blank" rel="noopener" style="display:none;padding:10px 13px;border:1px solid var(--line);border-radius:9px">⬇ MP4-ni ochish / saqlash</a></div>
 </section>
+<section class="panel" id="historyPanel">
+<h2>🗂 Video tarixi</h2>
+<p class="muted">Bu yerda oldingi video loyihalari, ularning holati va saqlangan MP4 natijalari ko‘rinadi.</p>
+<div class="actions"><button id="refreshHistory" type="button">↻ Tarixni yangilash</button></div>
+<div id="jobHistoryList" class="muted" role="status" aria-live="polite">Video tarixi bazasi tayyorligi tekshirilmoqda…</div>
+</section>
 <div class="warning">Xavfsizlik: API kalitlari brauzerga yuborilmaydi. Har bir yaratish so‘rovi backendda admin JWT bilan tekshiriladi. Render ishlashi uchun serverda AGNES_API_KEY va joriy bepul promo tasdiqlangan bo‘lishi shart. Promo yoki limit o‘zgarsa renderni o‘chirib qo‘ying; avtomatik pullik modelga o‘tish yo‘q.</div>
 </div>
 <script>
@@ -64,6 +70,7 @@ async function guard(){
   if(!d.authenticated||d.role!=="admin"){location.replace("./multiverse.html");return;}
   document.body.style.visibility="visible";
   loadModelCatalog();
+  loadJobHistory();
  }catch(e){document.body.style.visibility="visible";document.body.innerHTML="<main style='max-width:600px;margin:15vh auto;padding:24px;color:white;font-family:system-ui'><h2>Admin tekshiruvi bajarilmadi</h2><p>Server bilan aloqa yo‘q. Keyinroq qayta urinib ko‘ring.</p><a href='admin.html'>Admin panelga qaytish</a></main>";}
 }
 document.body.style.visibility="hidden";guard();
@@ -91,6 +98,38 @@ async function loadModelCatalog(){
   card.append(title,state);host.append(card);
  }catch(error){host.textContent="Hybrid model holatini yuklab bo‘lmadi: "+error.message+" (Backend yangilanishi hali deploy qilinmagan bo‘lishi mumkin.)";}
 }
+async function loadJobHistory(){
+ const host=$("jobHistoryList");
+ host.textContent="Video tarixi yuklanmoqda…";
+ try{
+  const response=await fetch(API_URL+"/api/admin/video-studio/jobs?limit=25",{headers:{Authorization:"Bearer "+token},cache:"no-store"});
+  const data=await response.json();
+  if(!response.ok||!data.success)throw new Error(data.error||("HTTP "+response.status));
+  host.innerHTML="";
+  if(!Array.isArray(data.jobs)||data.jobs.length===0){
+   host.textContent="Hozircha saqlangan video loyihalari yo‘q.";
+   return;
+  }
+  data.jobs.forEach(job=>{
+   const card=document.createElement("article");card.className="model-item";card.style.marginTop="10px";
+   const title=document.createElement("b");title.textContent=(job.prompt||"Video loyihasi").slice(0,100);
+   const state=document.createElement("div");state.className="model-state "+(job.status==="completed"?"ready":"off");
+   state.textContent="Holat: "+(job.status||"noma’lum")+" · "+(job.progress||0)+"%";
+   const meta=document.createElement("div");meta.className="model-state";
+   meta.textContent=(job.provider||"provider")+" · "+(job.duration_seconds||"—")+"s · "+(job.aspect_ratio||"—")+" · "+(job.created_at||"");
+   card.append(title,state,meta);
+   if(job.result_storage_path){
+    const path=document.createElement("div");path.className="model-state";path.textContent="Saqlangan fayl: "+job.result_storage_path;card.append(path);
+   }
+   host.append(card);
+  });
+ }catch(error){
+  host.textContent=error.message.includes("Video tarixi hozircha mavjud emas")
+   ?"Video tarixi jadvali hali bazaga o‘rnatilmagan. Jadval yoqilgach, loyihalar shu yerda ko‘rinadi."
+   :"Tarixni yuklab bo‘lmadi: "+error.message;
+ }
+}
+$("refreshHistory").addEventListener("click",loadJobHistory);
 function parseProject(raw){const t=String(raw||"").trim();try{return JSON.parse(t)}catch(_){const a=t.indexOf("{"),b=t.lastIndexOf("}");if(a>=0&&b>a){try{return JSON.parse(t.slice(a,b+1))}catch(__){}}return null;}}
 function addLine(parent,label,value){if(!value)return;const p=document.createElement("p"),b=document.createElement("b");b.textContent=label+": ";p.append(b,document.createTextNode(String(value)));parent.append(p);}
 function render(raw){
