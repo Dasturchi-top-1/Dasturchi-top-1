@@ -20,7 +20,7 @@ button{cursor:pointer;font:inherit}.primary{width:100%;padding:14px;margin-top:1
 <body>
 <div class="wrap">
 <header><div class="brand">BLIP<span>.</span> ADMIN VIDEO STUDIO</div><a href="admin.html">← Admin Panel</a></header>
-<section class="hero"><h1>Admin uchun AI Video Director</h1><p class="muted">Bu bo‘lim faqat admin JWT bilan ochiladi. Ssenariy va storyboard tayyorlaydi; MP4 render xizmati hali serverga ulanmagan.</p></section>
+<section class="hero"><h1>Admin uchun AI Video Director</h1><p class="muted">Faqat administrator uchun. Ssenariy va storyboard bilan birga Agnes AI orqali 4–12 soniyalik 720p MP4 klip yaratish mumkin. Bepul promo tasdiqlanmaguncha render yopiq turadi.</p></section>
 <section class="panel">
 <h2>🎬 Video loyihasi</h2>
 <label for="topic">Mavzu</label><textarea id="topic" maxlength="3000" placeholder="Video g‘oyasini yozing..."></textarea>
@@ -33,6 +33,17 @@ button{cursor:pointer;font:inherit}.primary{width:100%;padding:14px;margin-top:1
 <button class="primary" id="generate">✨ Ssenariy va storyboard yaratish</button><div id="status" class="status" role="status" aria-live="polite"></div>
 </section>
 <section class="panel" id="result"><h2 id="title">Natija</h2><div id="body"></div><div class="actions"><button id="txt">⬇ TXT yuklab olish</button><button id="json">⬇ JSON yuklab olish</button></div></section>
+
+<section class="panel" id="mp4panel">
+<h2>🎥 Haqiqiy MP4 klip</h2>
+<p class="muted">Bu alohida qisqa klip generatori. Agnes Video 2.5 Flash 720p va 4–12 soniyani qo‘llaydi. Hozircha ssenariydagi barcha sahnalarni bitta uzun videoga birlashtirmaydi.</p>
+<label for="mp4seconds">Klip davomiyligi</label>
+<select id="mp4seconds"><option value="4">4 soniya</option><option value="5">5 soniya</option><option value="6">6 soniya</option><option value="8" selected>8 soniya</option><option value="10">10 soniya</option><option value="12">12 soniya</option></select>
+<button class="primary" id="mp4generate">🎬 MP4 yaratish</button>
+<div id="mp4status" class="status" role="status" aria-live="polite"></div>
+<video id="mp4preview" controls playsinline style="display:none;width:100%;max-height:520px;margin-top:14px;border-radius:12px;background:#000"></video>
+<div class="actions"><a id="mp4download" href="#" target="_blank" rel="noopener" style="display:none;padding:10px 13px;border:1px solid var(--line);border-radius:9px">⬇ MP4-ni ochish / saqlash</a></div>
+</section>
 <div class="warning">Xavfsizlik: API kalitlari brauzerga yuborilmaydi. Har bir yaratish so‘rovi backendda admin JWT bilan tekshiriladi. MP4 eksportni yoqish uchun alohida video-render provayder va server sozlamalari kerak bo‘ladi.</div>
 </div>
 <script>
@@ -73,6 +84,38 @@ $("generate").addEventListener("click",async()=>{
   render(d.project);$("result").style.display="block";showStatus("✅ Tayyor. AI provayder: "+d.provider+". "+(d.video_rendering?.reason||""));
  }catch(e){showStatus("❌ "+e.message,true);}
  finally{btn.disabled=false;btn.textContent="✨ Ssenariy va storyboard yaratish";}
+});
+
+const mp4Wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+function showMp4Status(message,error=false){$("mp4status").textContent=message;$("mp4status").style.display="block";$("mp4status").classList.toggle("error",error);}
+$("mp4generate").addEventListener("click",async()=>{
+ const topic=$("topic").value.trim();
+ if(!topic){showMp4Status("Avval video mavzusini kiriting.",true);return;}
+ const btn=$("mp4generate");btn.disabled=true;btn.textContent="⏳ MP4 navbatga yuborilmoqda…";
+ $("mp4preview").style.display="none";$("mp4download").style.display="none";
+ const languageNames={uz:"Uzbek",en:"English",ru:"Russian",tg:"Tajik"};
+ const prompt="Create a cinematic, polished short video. Subject and action: "+topic+". Visual style: "+$("style").value+". Aspect ratio: "+$("format").value+". Keep one coherent scene, natural motion, clear subject, professional camera movement and lighting. No captions, no subtitles, no logos, no watermark. Any visible language should be "+languageNames[$("language").value]+".";
+ try{
+  const create=await fetch(API_URL+"/api/admin/video-studio/render",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({prompt,seconds:Number($("mp4seconds").value),aspect_ratio:$("format").value})});
+  const job=await create.json();if(!create.ok||!job.success)throw new Error(job.error||("HTTP "+create.status));
+  showMp4Status("✅ Vazifa qabul qilindi. MP4 yaratilmoqda…");
+  let done=false;
+  for(let i=0;i<60;i++){
+   await mp4Wait(5000);
+   const check=await fetch(API_URL+"/api/admin/video-studio/render/"+encodeURIComponent(job.video_id),{headers:{Authorization:"Bearer "+token},cache:"no-store"});
+   const state=await check.json();if(!check.ok||!state.success)throw new Error(state.error||("HTTP "+check.status));
+   if(state.status==="completed"&&state.video_url){
+    $("mp4preview").src=state.video_url;$("mp4preview").style.display="block";
+    $("mp4download").href=state.video_url;$("mp4download").style.display="inline-block";
+    showMp4Status("🎉 MP4 tayyor! 720p · "+job.seconds+" soniya.");
+    done=true;break;
+   }
+   if(state.status==="failed")throw new Error(state.error||"Video yaratilmadi.");
+   showMp4Status("⏳ Video tayyorlanmoqda… "+(state.progress||0)+"%");
+  }
+  if(!done)showMp4Status("Video hali tayyor emas. Sahifani yopmang; keyinroq qayta tekshirish uchun vazifa ID: "+job.video_id,true);
+ }catch(e){showMp4Status("❌ "+e.message,true);}
+ finally{btn.disabled=false;btn.textContent="🎬 MP4 yaratish";}
 });
 function save(name,content,type){const u=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement("a");a.href=u;a.download=name;a.click();URL.revokeObjectURL(u);}
 $("txt").addEventListener("click",()=>{if(latest)save("blip-admin-video-script.txt",JSON.stringify(latest,null,2),"text/plain;charset=utf-8");});
