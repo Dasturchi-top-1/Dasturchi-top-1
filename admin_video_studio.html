@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b18">
+<title>Admin Video Studio | BLIP</title>
+<style>
+:root{color-scheme:dark;--bg:#070b18;--panel:#111a2d;--line:#293b59;--txt:#eef4ff;--muted:#9aabc5;--cyan:#55dfff;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#17234a 0,transparent 40%),var(--bg);color:var(--txt);font:15px system-ui,sans-serif}.wrap{max-width:1000px;margin:auto;padding:18px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0 22px}.brand{font-size:21px;font-weight:900}.brand span{color:var(--cyan)}a{color:var(--cyan);text-decoration:none}
+.hero,.panel{border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#14223a,#0d1728);padding:20px;margin-bottom:16px}.hero{background:linear-gradient(120deg,#183958,#22204b)}h1{font-size:clamp(24px,5vw,36px);margin:0 0 8px}h2{font-size:18px;margin:0 0 14px}.muted{color:var(--muted);font-size:13px;line-height:1.6}
+label{display:block;color:#cbd8eb;font-size:13px;margin:13px 0 7px}textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#091222;color:var(--txt);font:inherit}textarea{min-height:120px;resize:vertical}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+button{cursor:pointer;font:inherit}.primary{width:100%;padding:14px;margin-top:16px;border:0;border-radius:10px;background:linear-gradient(100deg,var(--cyan),#9c91ff);color:#07101c;font-weight:850}.primary:disabled{opacity:.6}
+.status{display:none;white-space:pre-wrap;margin-top:13px;padding:12px;border:1px solid #31576c;border-radius:10px;background:#102536;color:#c1f4ff}.status.error{border-color:#78404a;background:#301923;color:#ffc0c0}
+#result{display:none}.scene{padding:13px;border:1px solid var(--line);border-radius:11px;margin:10px 0;background:#0a1425}.scene h3{color:var(--cyan);font-size:14px;margin:0 0 8px}.scene p{font-size:13px;line-height:1.6;margin:6px 0}.scene b{color:#fff}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.actions button{padding:10px 13px;background:#17243b;border:1px solid var(--line);color:var(--txt);border-radius:9px}
+.warning{border-left:3px solid #e7b65e;padding:12px;background:#241f16;border-radius:8px;color:#ecd9b8;font-size:12px;line-height:1.6;margin-top:14px}
+@media(max-width:600px){.wrap{padding:12px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand">BLIP<span>.</span> ADMIN VIDEO STUDIO</div><a href="admin.html">← Admin Panel</a></header>
+<section class="hero"><h1>Admin uchun AI Video Director</h1><p class="muted">Bu bo‘lim faqat admin JWT bilan ochiladi. Ssenariy va storyboard tayyorlaydi; MP4 render xizmati hali serverga ulanmagan.</p></section>
+<section class="panel">
+<h2>🎬 Video loyihasi</h2>
+<label for="topic">Mavzu</label><textarea id="topic" maxlength="3000" placeholder="Video g‘oyasini yozing..."></textarea>
+<div class="grid">
+<div><label for="format">Format</label><select id="format"><option value="9:16">9:16 — Shorts / Reels</option><option value="16:9">16:9 — YouTube</option><option value="1:1">1:1 — Kvadrat</option></select></div>
+<div><label for="language">Til</label><select id="language"><option value="uz">O‘zbekcha</option><option value="en">English</option><option value="ru">Русский</option><option value="tg">Тоҷикӣ</option></select></div>
+<div><label for="duration">Davomiylik</label><select id="duration"><option value="15">15 soniya</option><option value="30" selected>30 soniya</option><option value="45">45 soniya</option><option value="60">60 soniya</option><option value="90">90 soniya</option></select></div>
+<div><label for="style">Uslub</label><select id="style"><option>Cinematic futuristik</option><option>Realistik</option><option>3D animatsiya</option><option>Texnologik reklama</option><option>Hujjatli</option></select></div>
+</div>
+<button class="primary" id="generate">✨ Ssenariy va storyboard yaratish</button><div id="status" class="status" role="status" aria-live="polite"></div>
+</section>
+<section class="panel" id="result"><h2 id="title">Natija</h2><div id="body"></div><div class="actions"><button id="txt">⬇ TXT yuklab olish</button><button id="json">⬇ JSON yuklab olish</button></div></section>
+<div class="warning">Xavfsizlik: API kalitlari brauzerga yuborilmaydi. Har bir yaratish so‘rovi backendda admin JWT bilan tekshiriladi. MP4 eksportni yoqish uchun alohida video-render provayder va server sozlamalari kerak bo‘ladi.</div>
+</div>
+<script>
+"use strict";
+const API="https://saytim-top-1.onrender.com";
+const API_URL="https://saytim-uchun.onrender.com";
+const $=id=>document.getElementById(id);
+const token=sessionStorage.getItem("blip_jwt");
+let latest=null;
+function showStatus(s,error=false){$("status").textContent=s;$("status").style.display="block";$("status").classList.toggle("error",error);}
+async function guard(){
+ if(!token){location.replace("./index.html");return;}
+ try{
+  const r=await fetch(API_URL+"/api/me",{headers:{Authorization:"Bearer "+token},cache:"no-store"});
+  if(r.status===401){sessionStorage.removeItem("blip_jwt");sessionStorage.removeItem("blip_role");location.replace("./index.html");return;}
+  if(!r.ok)throw new Error("Server "+r.status);
+  const d=await r.json();
+  if(!d.authenticated||d.role!=="admin"){location.replace("./multiverse.html");return;}
+  document.body.style.visibility="visible";
+ }catch(e){document.body.style.visibility="visible";document.body.innerHTML="<main style='max-width:600px;margin:15vh auto;padding:24px;color:white;font-family:system-ui'><h2>Admin tekshiruvi bajarilmadi</h2><p>Server bilan aloqa yo‘q. Keyinroq qayta urinib ko‘ring.</p><a href='admin.html'>Admin panelga qaytish</a></main>";}
+}
+document.body.style.visibility="hidden";guard();
+function parseProject(raw){const t=String(raw||"").trim();try{return JSON.parse(t)}catch(_){const a=t.indexOf("{"),b=t.lastIndexOf("}");if(a>=0&&b>a){try{return JSON.parse(t.slice(a,b+1))}catch(__){}}return null;}}
+function addLine(parent,label,value){if(!value)return;const p=document.createElement("p"),b=document.createElement("b");b.textContent=label+": ";p.append(b,document.createTextNode(String(value)));parent.append(p);}
+function render(raw){
+ const d=parseProject(raw);$("body").innerHTML="";
+ if(!d){const p=document.createElement("pre");p.style.whiteSpace="pre-wrap";p.textContent=raw;$("body").append(p);$("title").textContent="AI javobi";return;}
+ $("title").textContent=d.title||"Video ssenariysi";
+ const intro=document.createElement("p");intro.className="muted";intro.textContent=d.concept||d.hook||"";$("body").append(intro);
+ (Array.isArray(d.scenes)?d.scenes:[]).forEach((s,i)=>{const box=document.createElement("article");box.className="scene";const h=document.createElement("h3");h.textContent="SAHNA "+(s.number||i+1)+" · "+(s.seconds||"—")+" soniya";box.append(h);addLine(box,"Kadr",s.visual);addLine(box,"Kamera",s.camera);addLine(box,"Diktor",s.narration);addLine(box,"Ekran yozuvi",s.on_screen_text);$("body").append(box);});
+ addLine($("body"),"To‘liq diktor matni",d.voiceover);addLine($("body"),"Yakun",d.ending_cta);latest=d;
+}
+$("generate").addEventListener("click",async()=>{
+ const topic=$("topic").value.trim();if(!topic){showStatus("Video mavzusini kiriting.",true);return;}
+ const btn=$("generate");btn.disabled=true;btn.textContent="⏳ AI ishlamoqda…";showStatus("Admin so‘rovi tekshirilmoqda va ssenariy yaratilmoqda…");
+ try{
+  const r=await fetch(API_URL+"/api/admin/video-studio/script",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({topic,format:$("format").value,language:$("language").value,duration:Number($("duration").value),style:$("style").value})});
+  const d=await r.json();if(!r.ok||!d.success)throw new Error(d.error||("HTTP "+r.status));
+  render(d.project);$("result").style.display="block";showStatus("✅ Tayyor. AI provayder: "+d.provider+". "+(d.video_rendering?.reason||""));
+ }catch(e){showStatus("❌ "+e.message,true);}
+ finally{btn.disabled=false;btn.textContent="✨ Ssenariy va storyboard yaratish";}
+});
+function save(name,content,type){const u=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement("a");a.href=u;a.download=name;a.click();URL.revokeObjectURL(u);}
+$("txt").addEventListener("click",()=>{if(latest)save("blip-admin-video-script.txt",JSON.stringify(latest,null,2),"text/plain;charset=utf-8");});
+$("json").addEventListener("click",()=>{if(latest)save("blip-admin-video-project.json",JSON.stringify(latest,null,2),"application/json");});
+</script>
+</body></html>
