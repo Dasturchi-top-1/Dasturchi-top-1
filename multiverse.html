@@ -36,6 +36,7 @@
             if (!data.authenticated) {
                 sessionStorage.removeItem("blip_jwt");
                 sessionStorage.removeItem("blip_role");
+                localStorage.removeItem("blip_offline_session_v1");
                 window.location.replace("./index.html");
                 return;
             }
