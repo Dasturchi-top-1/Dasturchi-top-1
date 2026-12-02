@@ -13,14 +13,16 @@ label{display:block;color:#cbd8eb;font-size:13px;margin:13px 0 7px}textarea,sele
 button{cursor:pointer;font:inherit}.primary{width:100%;padding:14px;margin-top:16px;border:0;border-radius:10px;background:linear-gradient(100deg,var(--cyan),#9c91ff);color:#07101c;font-weight:850}.primary:disabled{opacity:.6}
 .status{display:none;white-space:pre-wrap;margin-top:13px;padding:12px;border:1px solid #31576c;border-radius:10px;background:#102536;color:#c1f4ff}.status.error{border-color:#78404a;background:#301923;color:#ffc0c0}
 #result{display:none}.scene{padding:13px;border:1px solid var(--line);border-radius:11px;margin:10px 0;background:#0a1425}.scene h3{color:var(--cyan);font-size:14px;margin:0 0 8px}.scene p{font-size:13px;line-height:1.6;margin:6px 0}.scene b{color:#fff}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.actions button{padding:10px 13px;background:#17243b;border:1px solid var(--line);color:var(--txt);border-radius:9px}
-.warning{border-left:3px solid #e7b65e;padding:12px;background:#241f16;border-radius:8px;color:#ecd9b8;font-size:12px;line-height:1.6;margin-top:14px}
-@media(max-width:600px){.wrap{padding:12px}.grid{grid-template-columns:1fr}}
+.model-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.model-item{padding:12px;border:1px solid var(--line);border-radius:10px;background:#0a1425}.model-item b{display:block;margin-bottom:5px}.model-state{font-size:12px;color:var(--muted)}.model-state.ready{color:#8ce6b0}.model-state.off{color:#f0c47d}.warning{border-left:3px solid #e7b65e;padding:12px;background:#241f16;border-radius:8px;color:#ecd9b8;font-size:12px;line-height:1.6;margin-top:14px}
+@media(max-width:600px){.wrap{padding:12px}.grid,.model-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header><div class="brand">BLIP<span>.</span> ADMIN VIDEO STUDIO</div><a href="admin.html">← Admin Panel</a></header>
-<section class="hero"><h1>Admin uchun AI Video Director</h1><p class="muted">Faqat administrator uchun. Ssenariy va storyboard bilan birga Agnes AI orqali 4–12 soniyalik 720p MP4 klip yaratish mumkin. Bepul promo tasdiqlanmaguncha render yopiq turadi.</p></section>
+<section class="hero"><h1>Admin uchun Hybrid AI Video Studio</h1><p class="muted">Faqat administrator uchun. Black AI ssenariy va storyboard tayyorlaydi; alohida video engine'lar orqali MP4 yaratish rejalashtirilgan. Pullik modelga avtomatik o'tish yo'q.</p></section>
+<section class="panel" id="hybridPanel"><h2>🧠 Hybrid AI Engine holati</h2><p class="muted">Serverdagi konfiguratsiya holati. Bu ro‘yxat provayderga video so‘rovi yubormaydi.</p><div id="modelCatalog" class="model-grid"><div class="model-item">Model holatlari yuklanmoqda…</div></div></section>
+<section class="panel" id="agnesCheckPanel"><h2>🔐 Agnes API ulanishini tekshirish</h2><p class="muted">Bu tugma faqat Agnes API autentifikatsiyasini tekshiradi. Video yoki rasm yaratmaydi. Tekshiruv uchun Agnes serveriga bitta GET so‘rovi yuboriladi; provayder hisobingiz shartlariga qarab limit yoki foydalanish hisobiga ta’sir qilishi mumkin.</p><button class="primary" id="agnesCheckButton" type="button">🔎 Agnes API’ni tekshirish</button><div id="agnesCheckStatus" class="status" role="status" aria-live="polite"></div></section>
 <section class="panel">
 <h2>🎬 Video loyihasi</h2>
 <label for="topic">Mavzu</label><textarea id="topic" maxlength="3000" placeholder="Video g‘oyasini yozing..."></textarea>
@@ -36,13 +38,19 @@ button{cursor:pointer;font:inherit}.primary{width:100%;padding:14px;margin-top:1
 
 <section class="panel" id="mp4panel">
 <h2>🎥 Haqiqiy MP4 klip</h2>
-<p class="muted">Bu alohida qisqa klip generatori. Agnes Video 2.5 Flash 720p va 4–12 soniyani qo‘llaydi. Hozircha ssenariydagi barcha sahnalarni bitta uzun videoga birlashtirmaydi.</p>
+<p class="muted">Hozirgi qisqa klip generatori alohida ishlaydi. To‘liq sahnali MP4 montaj va boshqa video provayderlar keyingi bosqichda ulanadi.</p>
 <label for="mp4seconds">Klip davomiyligi</label>
 <select id="mp4seconds"><option value="4">4 soniya</option><option value="5">5 soniya</option><option value="6">6 soniya</option><option value="8" selected>8 soniya</option><option value="10">10 soniya</option><option value="12">12 soniya</option></select>
 <button class="primary" id="mp4generate">🎬 MP4 yaratish</button>
 <div id="mp4status" class="status" role="status" aria-live="polite"></div>
 <video id="mp4preview" controls playsinline style="display:none;width:100%;max-height:520px;margin-top:14px;border-radius:12px;background:#000"></video>
 <div class="actions"><a id="mp4download" href="#" target="_blank" rel="noopener" style="display:none;padding:10px 13px;border:1px solid var(--line);border-radius:9px">⬇ MP4-ni ochish / saqlash</a></div>
+</section>
+<section class="panel" id="historyPanel">
+<h2>🗂 Video tarixi</h2>
+<p class="muted">Bu yerda oldingi video loyihalari, ularning holati va saqlangan MP4 natijalari ko‘rinadi.</p>
+<div class="actions"><button id="refreshHistory" type="button">↻ Tarixni yangilash</button></div>
+<div id="jobHistoryList" class="muted" role="status" aria-live="polite">Video tarixi bazasi tayyorligi tekshirilmoqda…</div>
 </section>
 <div class="warning">Xavfsizlik: API kalitlari brauzerga yuborilmaydi. Har bir yaratish so‘rovi backendda admin JWT bilan tekshiriladi. Render ishlashi uchun serverda AGNES_API_KEY va joriy bepul promo tasdiqlangan bo‘lishi shart. Promo yoki limit o‘zgarsa renderni o‘chirib qo‘ying; avtomatik pullik modelga o‘tish yo‘q.</div>
 </div>
@@ -62,9 +70,109 @@ async function guard(){
   const d=await r.json();
   if(!d.authenticated||d.role!=="admin"){location.replace("./multiverse.html");return;}
   document.body.style.visibility="visible";
+  loadModelCatalog();
+  loadJobHistory();
  }catch(e){document.body.style.visibility="visible";document.body.innerHTML="<main style='max-width:600px;margin:15vh auto;padding:24px;color:white;font-family:system-ui'><h2>Admin tekshiruvi bajarilmadi</h2><p>Server bilan aloqa yo‘q. Keyinroq qayta urinib ko‘ring.</p><a href='admin.html'>Admin panelga qaytish</a></main>";}
 }
 document.body.style.visibility="hidden";guard();
+function showAgnesCheck(message,error=false){
+ const host=$("agnesCheckStatus");
+ host.textContent=message;
+ host.style.display="block";
+ host.classList.toggle("error",error);
+}
+$("agnesCheckButton").addEventListener("click",async()=>{
+ const btn=$("agnesCheckButton");
+ btn.disabled=true;
+ btn.textContent="⏳ Tekshirilmoqda…";
+ showAgnesCheck("Agnes API autentifikatsiyasi tekshirilmoqda. Video yaratilmaydi…");
+ try{
+  const response=await fetch(API_URL+"/api/admin/video-studio/agnes-check",{
+   method:"GET",
+   headers:{Authorization:"Bearer "+token},
+   cache:"no-store"
+  });
+  const data=await response.json().catch(()=>({}));
+  if(response.ok&&data.success&&data.status==="connected"){
+   const count=Number.isInteger(data.model_count)?" Modellar soni: "+data.model_count+".":"";
+   showAgnesCheck("✅ Agnes API bilan ulanish tasdiqlandi."+count+" Video yaratilmagan.");
+  }else{
+   const messages={
+    not_configured:"Render serverida Agnes API kaliti sozlanmagan.",
+    invalid_key:"Agnes API kalitni qabul qilmadi.",
+    quota_or_billing:"Agnes hisobida kvota yoki billing muammosi bor.",
+    access_denied:"Agnes ushbu hisobga API ruxsatini bermadi.",
+    rate_limited:"Agnes so‘rovlar limiti vaqtincha tugagan.",
+    timeout:"Agnes API javobi vaqtida kelmadi.",
+    network_error:"Agnes API bilan tarmoq aloqasi o‘rnatilmadi.",
+    provider_error:"Agnes API tekshiruvga xatolik bilan javob berdi."
+   };
+   const message=messages[data.status]||data.message||("Tekshiruv bajarilmadi (HTTP "+response.status+").");
+   showAgnesCheck("❌ "+message+" Video yaratilmagan.",true);
+  }
+ }catch(error){
+  showAgnesCheck("❌ Server bilan aloqa xatosi: "+error.message+" Video yaratilmagan.",true);
+ }finally{
+  btn.disabled=false;
+  btn.textContent="🔎 Agnes API’ni tekshirish";
+ }
+});
+async function loadModelCatalog(){
+ const host=$("modelCatalog");
+ try{
+  const response=await fetch(API_URL+"/api/admin/video-studio/models",{headers:{Authorization:"Bearer "+token},cache:"no-store"});
+  const data=await response.json();
+  if(!response.ok||!data.success)throw new Error(data.error||("HTTP "+response.status));
+  const groups=["text","image","video"];
+  host.innerHTML="";
+  groups.forEach(group=>{
+   (data.catalog[group]||[]).forEach(model=>{
+    const card=document.createElement("div");card.className="model-item";
+    const title=document.createElement("b");title.textContent=model.label||model.id;
+    const state=document.createElement("div");state.className="model-state "+(model.ready?"ready":"off");state.textContent=model.ready?"● Tayyor":"○ Hozircha o‘chiq";
+    const note=document.createElement("div");note.className="model-state";note.textContent=model.reason||("Tur: "+(model.tier||group));
+    card.append(title,state,note);host.append(card);
+   });
+  });
+  const renderer=data.catalog.render||{};
+  const card=document.createElement("div");card.className="model-item";
+  const title=document.createElement("b");title.textContent=renderer.label||"MP4 renderer";
+  const state=document.createElement("div");state.className="model-state "+(renderer.ready?"ready":"off");state.textContent=renderer.ready?"● Serverda mavjud":"○ Serverda o‘rnatilmagan";
+  card.append(title,state);host.append(card);
+ }catch(error){host.textContent="Hybrid model holatini yuklab bo‘lmadi: "+error.message+" (Backend yangilanishi hali deploy qilinmagan bo‘lishi mumkin.)";}
+}
+async function loadJobHistory(){
+ const host=$("jobHistoryList");
+ host.textContent="Video tarixi yuklanmoqda…";
+ try{
+  const response=await fetch(API_URL+"/api/admin/video-studio/jobs?limit=25",{headers:{Authorization:"Bearer "+token},cache:"no-store"});
+  const data=await response.json();
+  if(!response.ok||!data.success)throw new Error(data.error||("HTTP "+response.status));
+  host.innerHTML="";
+  if(!Array.isArray(data.jobs)||data.jobs.length===0){
+   host.textContent="Hozircha saqlangan video loyihalari yo‘q.";
+   return;
+  }
+  data.jobs.forEach(job=>{
+   const card=document.createElement("article");card.className="model-item";card.style.marginTop="10px";
+   const title=document.createElement("b");title.textContent=(job.prompt||"Video loyihasi").slice(0,100);
+   const state=document.createElement("div");state.className="model-state "+(job.status==="completed"?"ready":"off");
+   state.textContent="Holat: "+(job.status||"noma’lum")+" · "+(job.progress||0)+"%";
+   const meta=document.createElement("div");meta.className="model-state";
+   meta.textContent=(job.provider||"provider")+" · "+(job.duration_seconds||"—")+"s · "+(job.aspect_ratio||"—")+" · "+(job.created_at||"");
+   card.append(title,state,meta);
+   if(job.result_storage_path){
+    const path=document.createElement("div");path.className="model-state";path.textContent="Saqlangan fayl: "+job.result_storage_path;card.append(path);
+   }
+   host.append(card);
+  });
+ }catch(error){
+  host.textContent=error.message.includes("Video tarixi hozircha mavjud emas")
+   ?"Video tarixi jadvali hali bazaga o‘rnatilmagan. Jadval yoqilgach, loyihalar shu yerda ko‘rinadi."
+   :"Tarixni yuklab bo‘lmadi: "+error.message;
+ }
+}
+$("refreshHistory").addEventListener("click",loadJobHistory);
 function parseProject(raw){const t=String(raw||"").trim();try{return JSON.parse(t)}catch(_){const a=t.indexOf("{"),b=t.lastIndexOf("}");if(a>=0&&b>a){try{return JSON.parse(t.slice(a,b+1))}catch(__){}}return null;}}
 function addLine(parent,label,value){if(!value)return;const p=document.createElement("p"),b=document.createElement("b");b.textContent=label+": ";p.append(b,document.createTextNode(String(value)));parent.append(p);}
 function render(raw){
