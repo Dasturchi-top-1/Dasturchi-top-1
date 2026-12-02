@@ -103,6 +103,46 @@
         @media(max-width:560px){.monitor-columns{grid-template-columns:1fr;}}
 
     </style>
+    <style>
+      /* BLIP ADMIN responsive refresh */
+      body{padding:clamp(12px,3vw,24px);background-color:#080812;background-image:radial-gradient(circle at 10% 0%,rgba(37,99,235,.16),transparent 38%),radial-gradient(circle at 90% 10%,rgba(168,85,247,.12),transparent 34%)}
+      .container{width:min(100%,1040px);max-width:1040px}
+      header{padding:18px 16px 22px;margin-bottom:20px;border:1px solid rgba(255,255,255,.09);border-radius:20px;background:rgba(17,17,34,.82);box-shadow:0 16px 40px rgba(0,0,0,.22)}
+      h1{color:#d9c17b;text-shadow:none;letter-spacing:.04em}
+      .sub{font-size:13px}
+      .grid{gap:12px}
+      .stat-card,.list-card,.monitor-card{border:1px solid rgba(148,163,184,.18);border-radius:18px;background:linear-gradient(145deg,rgba(25,24,45,.96),rgba(15,15,29,.96));box-shadow:0 12px 32px rgba(0,0,0,.2);backdrop-filter:blur(12px)}
+      .stat-card{padding:22px}
+      .stat-num{color:#38d9a9}
+      .list-card,.monitor-card{padding:clamp(14px,3vw,22px)}
+      .list-title,.monitor-title{font-size:clamp(16px,2.4vw,19px);line-height:1.35;color:#f4f4fb}
+      .user-item{gap:12px;min-width:0;padding:13px 8px;border-bottom:1px solid rgba(255,255,255,.07);font-size:14px}
+      .user-item>span:first-child{min-width:0;overflow-wrap:anywhere}
+      .user-status{flex:0 0 auto;color:#9ca3af!important;background:rgba(148,163,184,.1);border:1px solid rgba(148,163,184,.16);border-radius:999px;padding:4px 9px;font-size:11px!important}
+      .monitor-count{font-size:34px;color:#38d9a9}
+      .monitor-columns{grid-template-columns:minmax(0,1fr);gap:18px}
+      .monitor-item{align-items:flex-start;overflow-wrap:anywhere;gap:10px;padding:12px 2px;font-size:13px}
+      .monitor-item>span:first-child{min-width:0}
+      .monitor-item>span:last-child{flex:0 0 auto;text-align:right}
+      .btn{min-height:48px;border-radius:12px;font-size:15px}
+      .btn-red{background:linear-gradient(135deg,#a52c43,#6f1d35)}
+      .order-card{width:100%;min-width:0;overflow:hidden;background:linear-gradient(145deg,rgba(26,25,47,.98),rgba(17,16,32,.98))!important;border-color:rgba(148,163,184,.2)!important;border-radius:16px!important;padding:clamp(13px,3vw,18px)!important}
+      .order-card label{display:block;margin:13px 0 5px;color:#cbd5e1;font-size:13px;font-weight:650;line-height:1.4}
+      .order-card .order-field{display:block;width:100%;max-width:100%;min-width:0;min-height:46px;margin:0;padding:11px 12px;border:1px solid rgba(148,163,184,.25);border-radius:10px;background:#0d0d1c;color:#f8fafc;font:inherit;font-size:14px;box-sizing:border-box}
+      .order-card textarea.order-field{min-height:88px;resize:vertical}
+      .order-card .btn{margin-top:15px}
+      .order-card p,.order-card .monitor-muted{overflow-wrap:anywhere}
+      button:disabled{opacity:.55;cursor:wait}
+      @media(max-width:560px){
+        body{padding:10px}
+        header{padding:15px 12px;margin-bottom:14px}
+        .grid{gap:9px}
+        .stat-card{padding:15px 10px}
+        .stat-num{font-size:27px}
+        .user-item{font-size:13px}
+        .monitor-card{padding:14px}
+      }
+    </style>
     <link rel="stylesheet" href="./black-ai.css">
 </head>
 <body>
@@ -210,7 +250,7 @@
                     userListBox.innerHTML = users.map(u => `
                         <div class="user-item">
                             <span>👤 ${escapeHtml(u)}</span>
-                            <span style="color:var(--grn);font-size:12px;">Faol</span>
+                            <span class="user-status">Ro‘yxatdan o‘tgan</span>
                         </div>
                     `).join('');
                 }
