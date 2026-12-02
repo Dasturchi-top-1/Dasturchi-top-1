@@ -314,23 +314,32 @@
     translateNode(document.body, lang);
     const select = document.getElementById("blip-language-select");
     if (select) select.value = lang;
+    const trigger = document.getElementById("blip-language-trigger");
+    if (trigger) trigger.querySelector(".blip-lang-current").textContent = labels[lang];
+    document.querySelectorAll("#blip-language-menu [data-lang]").forEach(function (item) {
+      const active = item.dataset.lang === lang;
+      item.classList.toggle("active", active);
+      item.setAttribute("aria-selected", active ? "true" : "false");
+    });
     document.dispatchEvent(new CustomEvent("blip:languagechange", { detail: { language: lang } }));
   }
   function install() {
     document.body.dataset.originalTitle = document.title;
     const host = document.createElement("div");
     host.id = "blip-language-control";
-    host.innerHTML = '<label for="blip-language-select">🌐</label><select id="blip-language-select" aria-label="Choose language"><option value="uz">O‘zbekcha</option><option value="en">English</option><option value="tg">Тоҷикӣ</option><option value="ru">Русский</option></select>';
+    host.innerHTML = '<span class="blip-lang-globe" aria-hidden="true">🌐</span><select id="blip-language-select" tabindex="-1" aria-hidden="true"><option value="uz">O‘zbekcha</option><option value="en">English</option><option value="tg">Тоҷикӣ</option><option value="ru">Русский</option></select><button id="blip-language-trigger" type="button" aria-haspopup="listbox" aria-expanded="false"><span class="blip-lang-current"></span><span class="blip-lang-chevron">⌄</span></button><div id="blip-language-menu" role="listbox" aria-label="Choose language"><button type="button" role="option" data-lang="uz">O‘zbekcha</button><button type="button" role="option" data-lang="en">English</button><button type="button" role="option" data-lang="tg">Тоҷикӣ</button><button type="button" role="option" data-lang="ru">Русский</button></div>';
     const style = document.createElement("style");
-    style.textContent = '#blip-language-control{position:fixed;z-index:9999;top:10px;right:10px;display:flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid rgba(165,180,252,.35);border-radius:12px;background:rgba(10,12,30,.94);box-shadow:0 5px 18px #0005;color:#fff;font:13px system-ui}#blip-language-control select{max-width:125px;margin:0;padding:7px 24px 7px 8px;border:1px solid #44466c;border-radius:8px;background:#11142a;color:#fff;font:inherit}#blip-language-control label{font-size:15px}body{padding-top:42px!important}';
+    style.textContent = '#blip-language-control{position:fixed;z-index:9999;top:10px;right:10px;display:flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid rgba(99,210,255,.32);border-radius:17px;background:rgba(7,10,27,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 8px 28px #0008,0 0 18px #536dfe22;color:#fff;font:14px system-ui}#blip-language-control .blip-lang-globe{font-size:20px;filter:drop-shadow(0 0 7px #39cfff)}#blip-language-control select{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}#blip-language-trigger{display:flex;align-items:center;justify-content:space-between;gap:18px;min-width:150px;padding:10px 12px;border:1px solid rgba(129,140,248,.35);border-radius:12px;background:linear-gradient(120deg,#11152d,#17102c);color:#f5f7ff;font:inherit;cursor:pointer;transition:border-color .25s,box-shadow .25s}#blip-language-trigger:focus-visible{outline:2px solid #67e8f9;outline-offset:3px}#blip-language-trigger[aria-expanded=true]{border-color:#67e8f9;box-shadow:0 0 16px #22d3ee44}#blip-language-control .blip-lang-chevron{font-size:19px;color:#9caeff;transition:transform .28s}#blip-language-trigger[aria-expanded=true] .blip-lang-chevron{transform:rotate(180deg)}#blip-language-menu{position:absolute;top:calc(100% + 10px);right:0;width:min(245px,calc(100vw - 24px));padding:7px;border:1px solid #6675ed66;border-radius:16px;background:rgba(9,12,31,.97);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 18px 45px #000b,0 0 24px #6366f133;opacity:0;visibility:hidden;transform:translateY(-9px) scale(.97);transform-origin:top right;transition:opacity .22s ease,transform .22s ease,visibility .22s}#blip-language-control.open #blip-language-menu{opacity:1;visibility:visible;transform:translateY(0) scale(1)}#blip-language-menu button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:13px 14px;border:0;border-radius:10px;background:transparent;color:#e8eaff;text-align:left;font:14px system-ui;cursor:pointer;transition:background .2s,color .2s,transform .2s}#blip-language-menu button:hover{background:#252b55;color:#fff}#blip-language-menu button.active{background:linear-gradient(100deg,#3347a9aa,#7138a988);color:#fff;box-shadow:inset 0 0 0 1px #8ba7ff66}#blip-language-menu button.active:after{content:"✓";color:#67e8f9;font-weight:800}body{padding-top:52px!important}@media(max-width:420px){#blip-language-control{top:8px;right:8px;padding:7px 9px}#blip-language-trigger{min-width:132px;padding:9px 10px}}@media(prefers-reduced-motion:reduce){#blip-language-control *{transition:none!important}}';
     document.head.appendChild(style);
     document.body.appendChild(host);
-    const select = host.querySelector("select");
-    select.value = getLanguage();
-    select.addEventListener("change", function () {
-      try { localStorage.setItem(STORAGE_KEY, select.value); } catch (_) {}
-      applyLanguage(select.value);
-    });
+    const select = host.querySelector("#blip-language-select");
+    const trigger = host.querySelector("#blip-language-trigger");
+    const menu = host.querySelector("#blip-language-menu");
+    function closeMenu(){host.classList.remove("open");trigger.setAttribute("aria-expanded","false");}
+    trigger.addEventListener("click",function(){const open=!host.classList.contains("open");host.classList.toggle("open",open);trigger.setAttribute("aria-expanded",String(open));});
+    menu.addEventListener("click",function(event){const item=event.target.closest("[data-lang]");if(!item)return;const lang=item.dataset.lang;select.value=lang;try{localStorage.setItem(STORAGE_KEY,lang);}catch(_){}applyLanguage(lang);closeMenu();trigger.focus();});
+    document.addEventListener("click",function(event){if(!host.contains(event.target))closeMenu();});
+    document.addEventListener("keydown",function(event){if(event.key==="Escape")closeMenu();});
     const observer = new MutationObserver(function (records) {
       const lang = getLanguage();
       for (const record of records) {
