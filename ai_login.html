@@ -63,7 +63,7 @@
             <!-- Boshlanish ekrani -->
             <div id="startScreen" class="title-area">
                 <h1>🤖 AI IDENTIFICATION PROTOCOL</h1>
-                <p>Diqqat! 30 ta murakkab savolga javob berish uchun jami atigi <b>1 daqiqa (60 soniya)</b> vaqt beriladi. <br><br>Vaqt tugashi bilan imtihon avtomatik yakunlanadi va javoblaringiz tekshiriladi!</p>
+                <p>Diqqat! 30 ta murakkab savolga javob berish uchun jami <b>3 daqiqa (180 soniya)</b> vaqt beriladi. <br><br>Vaqt tugashi bilan imtihon avtomatik yakunlanadi va javoblaringiz tekshiriladi!</p>
                 <button class="btn" style="margin-top: 20px;" onclick="startExam()">EXAMNI BOSHLASH</button>
             </div>
 
@@ -71,7 +71,7 @@
             <div id="examScreen" style="display: none; flex-direction: column; flex: 1;">
                 <div class="status-bar">
                     <div class="q-count" id="qCount">Savol: 1 / 30</div>
-                    <div class="timer" id="timerDisplay">⏳ 60s</div>
+                    <div class="timer" id="timerDisplay">⏳ 03:00</div>
                 </div>
                 
                 <div class="question-box">
@@ -98,7 +98,8 @@
     let questions = [];
     let currentIndex = 0;
     let answers = [];
-    let globalTimeLeft = 60; // Jami 60 soniya
+    const EXAM_DURATION_SECONDS = 180; // Jami 3 daqiqa
+    let globalTimeLeft = EXAM_DURATION_SECONDS;
     let timerInterval = null;
 
     // Imtihonni boshlash
@@ -110,7 +111,7 @@
         
         currentIndex = 0;
         answers = [];
-        globalTimeLeft = 60;
+        globalTimeLeft = EXAM_DURATION_SECONDS;
         updateTimerDisplay();
 
         // Global taymerni ishga tushirish
@@ -145,7 +146,9 @@
     // Taymer ekranini yangilash
     function updateTimerDisplay() {
         const display = document.getElementById('timerDisplay');
-        display.innerText = `⏳ ${globalTimeLeft}s`;
+        const minutes = Math.floor(globalTimeLeft / 60);
+        const seconds = globalTimeLeft % 60;
+        display.innerText = `⏳ ${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
         
         if (globalTimeLeft <= 10) {
             display.className = 'timer danger';
