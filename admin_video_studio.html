@@ -136,7 +136,7 @@ $("mp4generate").addEventListener("click",async()=>{
 
 let webmUrl=null;
 $("webmCreate").addEventListener("click",async()=>{
- const lines=$("webmScenes").value.split("\\n").map(x=>x.trim()).filter(Boolean);
+ const lines=$("webmScenes").value.split("\n").map(x=>x.trim()).filter(Boolean);
  if(!lines.length){showWebmStatus("Kamida bitta sahna yozing.",true);return;}
  if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){showWebmStatus("Bu brauzer WebM yozishni qo‘llab-quvvatlamaydi.",true);return;}
  const canvas=document.createElement("canvas");canvas.width=720;canvas.height=1280;
