@@ -26,6 +26,7 @@
             if (res.status === 401 || res.status === 403) {
                 sessionStorage.removeItem("blip_jwt");
                 sessionStorage.removeItem("blip_role");
+                localStorage.removeItem("blip_offline_session_v1");
                 window.location.replace("./index.html");
                 return;
             }
@@ -39,10 +40,17 @@
                 return;
             }
 
+            localStorage.setItem("blip_offline_session_v1", "1");
             document.documentElement.style.visibility = "visible";
         } catch (e) {
-            // Server tekshiruvi ishlamasa, sahifani ochmaymiz.
-            window.location.replace("./index.html?auth_error=unavailable");
+            // Oldin server orqali tasdiqlangan sessiya bo‘lsa, faqat keshlangan ko‘rinishni ochamiz.
+            // Serverga bog‘liq amallar internet qaytmaguncha ishlamaydi.
+            if (localStorage.getItem("blip_offline_session_v1") === "1") {
+                document.documentElement.dataset.blipOffline = "true";
+                document.documentElement.style.visibility = "visible";
+            } else {
+                window.location.replace("./index.html?auth_error=unavailable");
+            }
         }
     })();
     </script>
@@ -531,5 +539,26 @@ document.addEventListener('DOMContentLoaded', () => {
     <script src="./black-ai.js" defer></script>
     <script src="./account-center.js" defer></script>
     <script src="./blip-videos.js" defer></script>
+    <script id="blip-offline-register-v1">
+      (() => {
+        if ("serviceWorker" in navigator && location.protocol === "https:") {
+          window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+        }
+        const update = () => {
+          let bar = document.getElementById("blip-offline-banner");
+          const offline = !navigator.onLine || document.documentElement.dataset.blipOffline === "true";
+          if (offline && !bar) {
+            bar = document.createElement("div");
+            bar.id = "blip-offline-banner";
+            bar.textContent = "OFFLINE — saqlangan sahifa ko‘rinmoqda. AI va server amallari internet talab qiladi.";
+            bar.style.cssText = "position:sticky;top:0;z-index:99998;margin:0 auto 10px;padding:10px 12px;border:1px solid #b7791f;border-radius:12px;background:#30230d;color:#fde68a;text-align:center;font:600 12px system-ui";
+            document.body.prepend(bar);
+          } else if (!offline && bar) bar.remove();
+        };
+        window.addEventListener("online", () => { delete document.documentElement.dataset.blipOffline; update(); });
+        window.addEventListener("offline", update);
+        update();
+      })();
+    </script>
 </body>
                     </html>
