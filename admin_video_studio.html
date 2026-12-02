@@ -44,6 +44,22 @@ button{cursor:pointer;font:inherit}.primary{width:100%;padding:14px;margin-top:1
 <video id="mp4preview" controls playsinline style="display:none;width:100%;max-height:520px;margin-top:14px;border-radius:12px;background:#000"></video>
 <div class="actions"><a id="mp4download" href="#" target="_blank" rel="noopener" style="display:none;padding:10px 13px;border:1px solid var(--line);border-radius:9px">⬇ MP4-ni ochish / saqlash</a></div>
 </section>
+
+<section class="panel" id="webmBuilder">
+<h2>🪄 BLIP Quick Video — WebM</h2>
+<p class="muted">Eski BLIP Videos funksiyasi: matnli sahnalarni animatsiyali vertikal videoga aylantiradi. Bu Agnes MP4 generatoridan alohida, brauzerda ishlaydi.</p>
+<label for="webmScenes">Sahnalar (har bir qator — alohida sahna)</label>
+<textarea id="webmScenes" maxlength="6000" placeholder="BLIP MULTIVERSE&#10;Yangi imkoniyatlar&#10;Bir olam — ko‘plab imkoniyatlar"></textarea>
+<div class="grid">
+ <div><label for="webmTheme">Rang uslubi</label><select id="webmTheme"><option value="dark">Dark</option><option value="gold">Gold</option><option value="blue">Blue</option></select></div>
+ <div><label for="webmDuration">Har bir sahna (soniya)</label><select id="webmDuration"><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select></div>
+</div>
+<button class="primary" id="webmCreate" type="button">🎞 WebM video yaratish</button>
+<div id="webmStatus" class="status" role="status" aria-live="polite"></div>
+<video id="webmPreview" controls playsinline style="display:none;width:100%;max-height:520px;margin-top:14px;border-radius:12px;background:#000"></video>
+<div class="actions"><a id="webmDownload" style="display:none;padding:10px 13px;border:1px solid var(--line);border-radius:9px" download="blip-video.webm">⬇ WebM yuklab olish</a></div>
+</section>
+
 <div class="warning">Xavfsizlik: API kalitlari brauzerga yuborilmaydi. Har bir yaratish so‘rovi backendda admin JWT bilan tekshiriladi. Render ishlashi uchun serverda AGNES_API_KEY va joriy bepul promo tasdiqlangan bo‘lishi shart. Promo yoki limit o‘zgarsa renderni o‘chirib qo‘ying; avtomatik pullik modelga o‘tish yo‘q.</div>
 </div>
 <script>
@@ -117,6 +133,61 @@ $("mp4generate").addEventListener("click",async()=>{
  }catch(e){showMp4Status("❌ "+e.message,true);}
  finally{btn.disabled=false;btn.textContent="🎬 MP4 yaratish";}
 });
+
+let webmUrl=null;
+$("webmCreate").addEventListener("click",async()=>{
+ const lines=$("webmScenes").value.split("\\n").map(x=>x.trim()).filter(Boolean);
+ if(!lines.length){showWebmStatus("Kamida bitta sahna yozing.",true);return;}
+ if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){showWebmStatus("Bu brauzer WebM yozishni qo‘llab-quvvatlamaydi.",true);return;}
+ const canvas=document.createElement("canvas");canvas.width=720;canvas.height=1280;
+ const ctx=canvas.getContext("2d");const stream=canvas.captureStream(30);
+ const mime=MediaRecorder.isTypeSupported("video/webm;codecs=vp9")?"video/webm;codecs=vp9":"video/webm";
+ let recorder;
+ try{recorder=new MediaRecorder(stream,{mimeType:mime});}catch(e){showWebmStatus("WebM yozishni boshlash imkoni bo‘lmadi.",true);return;}
+ const chunks=[];recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+ const btn=$("webmCreate");btn.disabled=true;btn.textContent="⏳ WebM tayyorlanmoqda…";
+ showWebmStatus("Sahnalar yozilmoqda…");
+ const palette={dark:["#050510","#eef4ff","#55dfff"],gold:["#17120a","#fff1c2","#fbbf24"],blue:["#061525","#e5f5ff","#55b8ff"]}[$("webmTheme").value];
+ const duration=Number($("webmDuration").value)*1000;
+ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+ const stopped=new Promise(resolve=>{recorder.onstop=resolve;});
+ recorder.start();
+ try{
+  for(let i=0;i<lines.length;i++){
+   const start=performance.now();
+   while(performance.now()-start<duration){
+    const t=(performance.now()-start)/duration;
+    ctx.fillStyle=palette[0];ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle=palette[2];ctx.font="700 24px system-ui";ctx.textAlign="center";
+    ctx.fillText("BLIP VIDEO STUDIO",360,150);
+    ctx.strokeStyle=palette[2];ctx.globalAlpha=.3+.5*Math.sin(t*Math.PI);ctx.lineWidth=3;
+    ctx.beginPath();ctx.arc(360,640,190+12*Math.sin(t*Math.PI*2),0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;
+    ctx.fillStyle=palette[1];ctx.font="bold 48px system-ui";
+    const words=lines[i].split(/\\s+/);let row="",rows=[];
+    for(const word of words){const next=row?row+" "+word:word;if(ctx.measureText(next).width>600&&row){rows.push(row);row=word;}else row=next;}
+    if(row)rows.push(row);
+    const y=640-(rows.length*58)/2;
+    rows.forEach((line,index)=>ctx.fillText(line,360,y+index*58));
+    ctx.fillStyle=palette[2];ctx.font="22px system-ui";ctx.fillText((i+1)+" / "+lines.length,360,1120);
+    await wait(33);
+   }
+  }
+ }catch(e){showWebmStatus("Video yozishda xatolik yuz berdi.",true);}
+ recorder.stop();await stopped;stream.getTracks().forEach(track=>track.stop());
+ const blob=new Blob(chunks,{type:"video/webm"});
+ if(!blob.size){showWebmStatus("Video fayli bo‘sh chiqdi.",true);}
+ else{
+  if(webmUrl)URL.revokeObjectURL(webmUrl);webmUrl=URL.createObjectURL(blob);
+  $("webmPreview").src=webmUrl;$("webmPreview").style.display="block";
+  $("webmDownload").href=webmUrl;$("webmDownload").style.display="inline-block";
+  showWebmStatus("✅ WebM tayyor. Hajmi: "+(blob.size/1024/1024).toFixed(2)+" MB");
+ }
+ btn.disabled=false;btn.textContent="🎞 WebM video yaratish";
+});
+function showWebmStatus(message,error=false){
+ const el=$("webmStatus");el.textContent=message;el.style.display="block";el.classList.toggle("error",error);
+}
+
 function save(name,content,type){const u=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement("a");a.href=u;a.download=name;a.click();URL.revokeObjectURL(u);}
 $("txt").addEventListener("click",()=>{if(latest)save("blip-admin-video-script.txt",JSON.stringify(latest,null,2),"text/plain;charset=utf-8");});
 $("json").addEventListener("click",()=>{if(latest)save("blip-admin-video-project.json",JSON.stringify(latest,null,2),"application/json");});
