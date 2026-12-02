@@ -144,6 +144,83 @@
       }
     </style>
     <link rel="stylesheet" href="./black-ai.css">
+
+    <style>
+      /* BLIP ADMIN motion & visual polish */
+      :root { color-scheme: dark; }
+      html { scroll-behavior:smooth; }
+      body {
+        background-image:
+          radial-gradient(ellipse at 12% 4%,rgba(37,99,235,.22),transparent 38%),
+          radial-gradient(ellipse at 88% 12%,rgba(139,92,246,.20),transparent 34%),
+          linear-gradient(160deg,#070914 0%,#0b1020 48%,#090817 100%);
+        background-size:100% 100%;
+        animation:blip-bg-enter .9s ease-out both;
+      }
+      header {
+        position:relative; overflow:hidden;
+        background:linear-gradient(120deg,rgba(19,28,58,.94),rgba(29,18,55,.9));
+        border:1px solid rgba(125,160,255,.22);
+        box-shadow:0 14px 42px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.06);
+      }
+      header:after {
+        content:"";position:absolute;inset:-80% -30%;pointer-events:none;
+        background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.08) 50%,transparent 58%);
+        transform:translateX(-70%);animation:blip-shine 8s ease-in-out infinite;
+      }
+      h1 {color:#d8e5ff;text-shadow:0 0 22px rgba(96,165,250,.28);letter-spacing:.07em}
+      .sub {color:#aab8d5}
+      .stat-card,.list-card,.monitor-card {
+        position:relative;overflow:hidden;
+        border:1px solid rgba(139,163,255,.18);
+        background:linear-gradient(145deg,rgba(22,31,58,.92),rgba(15,18,37,.94));
+        box-shadow:0 12px 34px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.035);
+        transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease;
+        animation:blip-rise .65s cubic-bezier(.2,.75,.25,1) both;
+      }
+      .stat-card:nth-child(2){animation-delay:.09s}
+      .list-card{animation-delay:.16s}.monitor-card{animation-delay:.23s}
+      .stat-card:hover,.list-card:hover,.monitor-card:hover {
+        transform:translateY(-3px);border-color:rgba(96,165,250,.38);
+        box-shadow:0 18px 42px rgba(0,0,0,.3),0 0 24px rgba(59,130,246,.07);
+      }
+      .stat-num,.monitor-count {color:#5eead4;text-shadow:0 0 18px rgba(45,212,191,.18)}
+      .list-title,.monitor-title {color:#e7edff}
+      .user-item,.monitor-item {transition:background .2s ease,padding .2s ease}
+      .user-item:hover,.monitor-item:hover {background:rgba(96,165,250,.06);padding-left:10px;padding-right:10px}
+      .user-status {color:#bdc8df!important}
+      .btn {
+        position:relative;overflow:hidden;
+        border:1px solid rgba(160,180,255,.14);
+        box-shadow:0 7px 20px rgba(0,0,0,.2);
+        transition:transform .2s ease,filter .2s ease,box-shadow .2s ease;
+      }
+      .btn:hover {transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 12px 26px rgba(59,130,246,.16)}
+      .btn:active {transform:translateY(0) scale(.985)}
+      .btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible {
+        outline:2px solid #60a5fa;outline-offset:3px
+      }
+      .btn-red {background:linear-gradient(120deg,#a72d55,#672b79)}
+      .order-card .order-field,select {
+        transition:border-color .2s ease,box-shadow .2s ease;
+      }
+      .order-card .order-field:focus,select:focus {
+        border-color:#7c9cff;box-shadow:0 0 0 3px rgba(99,102,241,.16);outline:none
+      }
+      .loading:after {content:"";display:inline-block;width:13px;height:13px;margin-left:9px;border:2px solid rgba(180,195,230,.25);border-top-color:#7dd3fc;border-radius:50%;vertical-align:-2px;animation:blip-spin .8s linear infinite}
+      @keyframes blip-rise {from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+      @keyframes blip-spin {to{transform:rotate(360deg)}}
+      @keyframes blip-bg-enter {from{opacity:.75}to{opacity:1}}
+      @keyframes blip-shine {0%,65%,100%{transform:translateX(-70%)}82%{transform:translateX(70%)}}
+      @media(prefers-reduced-motion:reduce) {
+        *,*::before,*::after {scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+      }
+      @media(max-width:560px) {
+        .stat-card:hover,.list-card:hover,.monitor-card:hover {transform:none}
+        .btn:hover {transform:none}
+      }
+    </style>
+
 </head>
 <body>
     <div class="container">
