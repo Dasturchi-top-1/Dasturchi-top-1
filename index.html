@@ -208,6 +208,16 @@
         .telegram-login-panel input{width:100%;padding:13px;border-radius:10px;border:1px solid #64748b;background:#0b1024;color:white;font-size:18px;letter-spacing:.25em;text-align:center}
         .telegram-open,.telegram-verify{display:block;width:100%;text-align:center;text-decoration:none;box-sizing:border-box;padding:12px;border-radius:10px;background:#087db8;color:white;border:0;font-weight:700}
         .telegram-verify{margin-top:10px;cursor:pointer;background:#2454bb}
+
+        /* ===== BLIP Multiverse app launch card ===== */
+        .blip-app-card{width:min(100%,760px);margin:24px auto 12px;padding:22px;border:1px solid rgba(129,140,248,.35);border-radius:22px;background:linear-gradient(135deg,rgba(25,31,68,.96),rgba(23,14,48,.96));box-shadow:0 14px 34px rgba(0,0,0,.28);display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+        .blip-app-icon{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(145deg,#4f46e5,#9333ea);font-size:29px;font-weight:900;color:white;box-shadow:0 8px 24px #6366f155}
+        .blip-app-copy h2{font-size:20px;text-align:left;margin:0 0 6px}
+        .blip-app-copy p{font-size:13px;line-height:1.55;color:#cbd5e1;margin:0}
+        .blip-app-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
+        .blip-app-link{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:11px 17px;border-radius:12px;text-decoration:none;font-size:13px;font-weight:800;background:linear-gradient(90deg,#4f46e5,#9333ea);color:white}
+        .blip-app-soon{align-self:center;color:#c4b5fd;font-size:12px;padding:10px 2px}
+        @media(max-width:480px){.blip-app-card{padding:17px;gap:12px}.blip-app-icon{width:54px;height:54px;font-size:24px}.blip-app-copy h2{font-size:17px}}
 </style>
     <link rel="stylesheet" href="./black-ai.css">
 
@@ -349,6 +359,18 @@
       </div>
         <div class="srv" id="srv" role="status" aria-live="polite" hidden></div>
         <noscript><p class="hint">Kirish uchun JavaScript yoqilgan bo'lishi kerak.</p></noscript>
+
+      <section class="blip-app-card" aria-labelledby="blipAppTitle">
+        <div class="blip-app-icon" aria-hidden="true">B</div>
+        <div class="blip-app-copy">
+          <h2 id="blipAppTitle">BLIP MULTIVERSE APP</h2>
+          <p>BLIP olamingizga telefoningizdan tez kirish uchun. Veb-versiya hozir ochiladi; Android APK yuklab olish havolasi tayyor bo‘lgach shu yerga qo‘shiladi.</p>
+        </div>
+        <div class="blip-app-actions">
+          <a class="blip-app-link" href="./multiverse.html">BLIP MULTIVERSE’NI OCHISH</a>
+          <span class="blip-app-soon">Android ilovasi — APK tayyorlanmoqda</span>
+        </div>
+      </section>
     </main>
     <script>
         const API_URL = "https://saytim-uchun.onrender.com";
