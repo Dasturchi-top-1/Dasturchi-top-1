@@ -163,7 +163,7 @@ $("webmCreate").addEventListener("click",async()=>{
     ctx.strokeStyle=palette[2];ctx.globalAlpha=.3+.5*Math.sin(t*Math.PI);ctx.lineWidth=3;
     ctx.beginPath();ctx.arc(360,640,190+12*Math.sin(t*Math.PI*2),0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;
     ctx.fillStyle=palette[1];ctx.font="bold 48px system-ui";
-    const words=lines[i].split(/\\s+/);let row="",rows=[];
+    const words=lines[i].split(/\s+/);let row="",rows=[];
     for(const word of words){const next=row?row+" "+word:word;if(ctx.measureText(next).width>600&&row){rows.push(row);row=word;}else row=next;}
     if(row)rows.push(row);
     const y=640-(rows.length*58)/2;
