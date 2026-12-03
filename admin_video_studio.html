@@ -166,7 +166,7 @@ async function getWanSession(){
  if(!r.ok||!d.success)throw new Error(d.error||("Render API: HTTP "+r.status));
  const base=new URL(d.api_base_url);
  if(base.protocol!=="https:")throw new Error("GPU server faqat HTTPS orqali ulanishi kerak.");
- wanSession={base:base.origin+base.pathname.replace(/\\/$/,""),accessToken:d.access_token,expiresAt:Date.now()+Number(d.expires_in||180)*1000,model:d.model};
+ wanSession={base:base.origin+(base.pathname.endsWith("/")?base.pathname.slice(0,-1):base.pathname),accessToken:d.access_token,expiresAt:Date.now()+Number(d.expires_in||180)*1000,model:d.model};
  return wanSession;
 }
 async function checkWanServer(){
