@@ -50,7 +50,7 @@ button{cursor:pointer;font:inherit}.primary{width:100%;padding:14px;margin-top:1
 "use strict";
 const API_URL="https://saytim-uchun.onrender.com";
 const $=id=>document.getElementById(id);
-const token=sessionStorage.getItem("blip_jwt");
+const token=(localStorage.getItem("blip_jwt") || sessionStorage.getItem("blip_jwt"));
 let latest=null;
 function showStatus(s,error=false){$("status").textContent=s;$("status").style.display="block";$("status").classList.toggle("error",error);}
 async function guard(){
