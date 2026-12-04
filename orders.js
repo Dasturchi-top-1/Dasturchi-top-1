@@ -1,6 +1,6 @@
 (() => {
   const API = "https://saytim-uchun.onrender.com";
-  const token = () => sessionStorage.getItem("blip_jwt");
+  const token = () => (localStorage.getItem("blip_jwt") || sessionStorage.getItem("blip_jwt"));
   const headers = () => {
     const h = { "Content-Type": "application/json" };
     if (token()) h.Authorization = "Bearer " + token();
