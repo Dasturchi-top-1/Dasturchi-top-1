@@ -10,48 +10,41 @@
     <script>
     (async function guard() {
         const API_URL = "https://saytim-uchun.onrender.com";
-        const token = sessionStorage.getItem("blip_jwt");
-        const headers = {};
-        if (token) headers.Authorization = `Bearer ${token}`;
-
+        const fragment = new URLSearchParams(window.location.hash.slice(1));
+        const oauthToken = fragment.get("blip_token");
+        if (oauthToken) {
+            localStorage.setItem("blip_jwt", oauthToken);
+            sessionStorage.setItem("blip_jwt", oauthToken);
+            window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+        let token = localStorage.getItem("blip_jwt") || sessionStorage.getItem("blip_jwt");
+        let headers = {};
+        if (token) headers.Authorization = "Bearer " + token;
         try {
-            // JWT yoki OAuth sessiyasi orqali serverda haqiqiy kirishni tekshiramiz.
-            const res = await fetch(`${API_URL}/api/me`, {
-                method: "GET",
-                headers,
-                credentials: "include",
-                cache: "no-store"
-            });
-
+            let res = await fetch(API_URL + "/api/me", { method: "GET", headers, credentials: "include", cache: "no-store" });
+            if (res.status === 401 && token) {
+                localStorage.removeItem("blip_jwt"); localStorage.removeItem("blip_role");
+                sessionStorage.removeItem("blip_jwt"); sessionStorage.removeItem("blip_role");
+                token = null; headers = {};
+                res = await fetch(API_URL + "/api/me", { method: "GET", credentials: "include", cache: "no-store" });
+            }
             if (res.status === 401 || res.status === 403) {
-                localStorage.removeItem("blip_jwt"); sessionStorage.removeItem("blip_jwt");
-                localStorage.removeItem("blip_role"); sessionStorage.removeItem("blip_role");
                 localStorage.removeItem("blip_offline_session_v1");
-                window.location.replace("./index.html");
-                return;
+                window.location.replace("./index.html"); return;
             }
             if (!res.ok) throw new Error("Server xatosi: " + res.status);
-
             const data = await res.json();
             if (!data.authenticated) {
-                localStorage.removeItem("blip_jwt"); sessionStorage.removeItem("blip_jwt");
-                localStorage.removeItem("blip_role"); sessionStorage.removeItem("blip_role");
                 localStorage.removeItem("blip_offline_session_v1");
-                window.location.replace("./index.html");
-                return;
+                window.location.replace("./index.html"); return;
             }
-
             localStorage.setItem("blip_offline_session_v1", "1");
             document.documentElement.style.visibility = "visible";
         } catch (e) {
-            // Oldin server orqali tasdiqlangan sessiya bo‘lsa, faqat keshlangan ko‘rinishni ochamiz.
-            // Serverga bog‘liq amallar internet qaytmaguncha ishlamaydi.
             if (localStorage.getItem("blip_offline_session_v1") === "1") {
                 document.documentElement.dataset.blipOffline = "true";
                 document.documentElement.style.visibility = "visible";
-            } else {
-                window.location.replace("./index.html?auth_error=unavailable");
-            }
+            } else { window.location.replace("./index.html?auth_error=unavailable"); }
         }
     })();
     </script>
