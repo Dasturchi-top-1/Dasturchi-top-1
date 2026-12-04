@@ -51,7 +51,7 @@ textarea:focus{border-color:#5ccfff}.btn{border:0;border-radius:12px;padding:12p
  <div class="layout">
   <section class="panel">
    <div id="stage"><div class="stage-label" id="sceneTitle">3D dunyo tayyorlanmoqda</div><div id="stick"><div id="nub"></div></div><div id="stageHelp">Chap joystick — yurish · Ekranni suring — kamerani aylantirish</div></div>
-   <div class="notice">Bu ilk Alpha: AI sizning g‘oyangizni yengil 3D shakllar va qismlardan tuzadi. Hozircha fotorealistik, murakkab maxsus mesh emas. Telefon xotirasini tejash uchun sahna 30 tagacha obyekt bilan cheklanadi.</div>
+   <div class="notice">BLIP AI sahnani yengil 3D qismlardan tuzadi. Bu versiya mobil telefonlar uchun optimallashtirilgan; fotorealistik maxsus modellar hali qo‘llanmaydi. Sahnada 36 tagacha detal bo‘lishi mumkin.</div>
   </section>
   <aside class="panel">
    <h2>🌌 O‘z dunyoingizni yarating</h2>
@@ -81,8 +81,10 @@ function init(){
  camera=new THREE.PerspectiveCamera(62,1,.1,150);
  renderer=new THREE.WebGLRenderer({antialias:false,alpha:false,powerPreference:"low-power"});
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.35));renderer.setSize(stage.clientWidth,stage.clientHeight);stage.insertBefore(renderer.domElement,stage.firstChild);
- const hemi=new THREE.HemisphereLight(0xc5e6ff,0x28314a,2.0);scene.add(hemi);
- const sun=new THREE.DirectionalLight(0xffffff,1.7);sun.position.set(8,14,9);scene.add(sun);
+ const hemi=new THREE.HemisphereLight(0xc5e6ff,0x28314a,2.15);scene.add(hemi);
+ const sun=new THREE.DirectionalLight(0xffffff,2.0);sun.position.set(8,14,9);scene.add(sun);
+ const fill=new THREE.DirectionalLight(0x5b9dff,.65);fill.position.set(-9,5,-7);scene.add(fill);
+ const rim=new THREE.PointLight(0x38cfff,.7,45);rim.position.set(0,8,-12);scene.add(rim);
  world=new THREE.Group();scene.add(world);
  const floor=new THREE.Mesh(new THREE.PlaneGeometry(180,180),new THREE.MeshStandardMaterial({color:0x17243b,roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-.04;world.add(floor);
  const grid=new THREE.GridHelper(100,50,0x35537c,0x1b2e4d);grid.position.y=.01;world.add(grid);
@@ -98,16 +100,22 @@ function createPlayer(){
 function clearWorld(){while(world.children.length>2){const obj=world.children.pop();if(obj.geometry)obj.geometry.dispose();if(obj.material)obj.material.dispose();}}
 function addObject(item){
  let g;
- const mat=new THREE.MeshStandardMaterial({color:item.color||"#4f8cff",roughness:.72,metalness:.08});
+ const mat=new THREE.MeshStandardMaterial({color:item.color||"#4f8cff",roughness:.58,metalness:.12});
  switch(item.type){
-  case "sphere":g=new THREE.SphereGeometry(.5,12,8);break;
-  case "cylinder":g=new THREE.CylinderGeometry(.5,.5,1,10);break;
-  case "cone":g=new THREE.ConeGeometry(.5,1,10);break;
-  case "torus":g=new THREE.TorusGeometry(.42,.13,6,16);break;
-  case "capsule":g=new THREE.CapsuleGeometry(.35,.6,3,7);break;
-  default:g=new THREE.BoxGeometry(1,1,1);
+  case "sphere":g=new THREE.SphereGeometry(.5,16,12);break;
+  case "cylinder":g=new THREE.CylinderGeometry(.5,.5,1,16,1);break;
+  case "cone":g=new THREE.ConeGeometry(.5,1,16,1);break;
+  case "torus":g=new THREE.TorusGeometry(.42,.13,8,24);break;
+  case "capsule":g=new THREE.CapsuleGeometry(.35,.6,4,10);break;
+  default:g=new THREE.BoxGeometry(1,1,1,1,1,1);
  }
  const mesh=new THREE.Mesh(g,mat);mesh.position.set(...item.position);mesh.scale.set(...item.scale);mesh.rotation.set(...item.rotation);mesh.castShadow=false;mesh.receiveShadow=false;mesh.userData.label=item.name||"Obyekt";world.add(mesh);
+ // Fine, low-cost edge accents make simple parts easier to read on small screens.
+ if(item.highlight===true){
+  const edges=new THREE.EdgesGeometry(g,35);
+  const line=new THREE.LineSegments(edges,new THREE.LineBasicMaterial({color:item.edgeColor||"#b9eaff",transparent:true,opacity:.32}));
+  line.position.copy(mesh.position);line.scale.copy(mesh.scale);line.rotation.copy(mesh.rotation);world.add(line);
+ }
 }
 function showScene(data){
  currentScene=data;clearWorld();(data.objects||[]).slice(0,30).forEach(addObject);
