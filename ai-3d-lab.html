@@ -118,7 +118,7 @@ function addObject(item){
  }
 }
 function showScene(data){
- currentScene=data;clearWorld();(data.objects||[]).slice(0,30).forEach(addObject);
+ currentScene=data;clearWorld();(data.objects||[]).slice(0,36).forEach(addObject);
  $("sceneTitle").textContent=data.title||"BLIP 3D dunyo";player.position.set(0,0,4);playerYaw=0;cameraYaw=0;cameraPitch=.25;say((data.description||"3D dunyo tayyor.")+" · "+(data.objects||[]).length+" ta obyekt");
 }
 function resize(){if(!renderer)return;const w=stage.clientWidth,h=stage.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);}
