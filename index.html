@@ -556,8 +556,8 @@
                 const res = await fetch(API_URL + '/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username, password }) });
                 const data = await res.json().catch(() => ({}));
                 if (data.success && data.token && data.role === 'admin') {
-                    sessionStorage.setItem('blip_jwt', data.token);
-                    sessionStorage.setItem('blip_role', 'admin');
+                    localStorage.setItem('blip_jwt', data.token); sessionStorage.setItem('blip_jwt', data.token);
+                    localStorage.setItem('blip_role', 'admin'); sessionStorage.setItem('blip_role', 'admin');
                     document.body.classList.add('flash');
                     // Admin to'g'ridan-to'g'ri admin panelga o'tadi (shu varaqda: sessionStorage saqlanadi)
                     setTimeout(() => { location.href = 'admin.html'; }, REDUCED ? 300 : 800);
@@ -623,8 +623,8 @@
                     // Oddiy foydalanuvchi index.html sahifasida qoladi.
                     // Multiverse'ga faqat foydalanuvchi login/OAuth oqimini tugatgandan keyin o'tadi.
                 } else if (res.status === 401 && token) {
-                    sessionStorage.removeItem('blip_jwt');
-                    sessionStorage.removeItem('blip_role');
+                    localStorage.removeItem('blip_jwt'); sessionStorage.removeItem('blip_jwt');
+                    localStorage.removeItem('blip_role'); sessionStorage.removeItem('blip_role');
                 }
             } catch (e) {
                 serverReady();
@@ -712,8 +712,8 @@
             });
             const data = await response.json();
             if (!response.ok || !data.success) throw new Error(data.error || "Kod tasdiqlanmadi");
-            sessionStorage.setItem("blip_jwt", data.token);
-            sessionStorage.setItem("blip_role", data.role || "human");
+            localStorage.setItem("blip_jwt", data.token); sessionStorage.setItem("blip_jwt", data.token);
+            localStorage.setItem("blip_role", data.role || "human"); sessionStorage.setItem("blip_role", data.role || "human");
             sessionStorage.removeItem("blip_telegram_challenge");
             status.textContent = "Muvaffaqiyatli! Multiverse ochilmoqda...";
             window.location.assign("multiverse.html");
