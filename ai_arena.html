@@ -82,8 +82,8 @@ function authHeaders(){
  try{
   const response=await fetch(API+"/api/me",{headers:authHeaders(),credentials:"include",cache:"no-store"});
   if(response.status===401||response.status===403){
-   sessionStorage.removeItem("blip_jwt");
-   sessionStorage.removeItem("blip_role");
+   localStorage.removeItem("blip_jwt"); sessionStorage.removeItem("blip_jwt");
+   localStorage.removeItem("blip_role"); sessionStorage.removeItem("blip_role");
    location.replace("index.html");
    return;
   }
