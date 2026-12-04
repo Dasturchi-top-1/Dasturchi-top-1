@@ -71,7 +71,7 @@
   function authHeaders() {
     var headers = { "Content-Type": "application/json" };
     try {
-      var token = sessionStorage.getItem("blip_jwt");
+      var token = (localStorage.getItem("blip_jwt") || sessionStorage.getItem("blip_jwt"));
       if (token) headers.Authorization = "Bearer " + token;
     } catch (_) {}
     return headers;
