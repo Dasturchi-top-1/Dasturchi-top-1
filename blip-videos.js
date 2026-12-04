@@ -7,7 +7,7 @@ if (!button || button.dataset.ready) return;
 button.dataset.ready = "1";
 function authHeaders() {
   const headers = {"Content-Type":"application/json"};
-  const token = sessionStorage.getItem("blip_jwt");
+  const token = (localStorage.getItem("blip_jwt") || sessionStorage.getItem("blip_jwt"));
   if (token) headers.Authorization = "Bearer " + token;
   return headers;
 }
