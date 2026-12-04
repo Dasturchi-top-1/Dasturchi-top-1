@@ -1,12 +1,10 @@
 "use strict";
-const CACHE_NAME = "blip-multiverse-shell-v3";
+const CACHE_NAME = "blip-multiverse-shell-v4";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./multiverse.html",
   "./ai-3d-lab.html",
-  "./video_studio.html",
-  "./admin_video_studio.html",
   "./admin.html",
   "./offline.html",
   "./black-ai.css",
@@ -14,8 +12,7 @@ const APP_SHELL = [
   "./account-center.js",
   "./orders.js",
   "./credits.js",
-  "./blip-i18n.js",
-  "./blip-videos.js"
+  "./blip-i18n.js"
 ];
 
 self.addEventListener("install", event => {
