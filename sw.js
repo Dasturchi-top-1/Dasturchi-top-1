@@ -1,9 +1,10 @@
 "use strict";
-const CACHE_NAME = "blip-multiverse-shell-v2";
+const CACHE_NAME = "blip-multiverse-shell-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./multiverse.html",
+  "./ai-3d-lab.html",
   "./video_studio.html",
   "./admin_video_studio.html",
   "./admin.html",
