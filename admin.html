@@ -24,8 +24,8 @@
             });
 
             if (res.status === 401) {
-                sessionStorage.removeItem('blip_jwt');
-                sessionStorage.removeItem('blip_role');
+                localStorage.removeItem('blip_jwt'); sessionStorage.removeItem('blip_jwt');
+                localStorage.removeItem('blip_role'); sessionStorage.removeItem('blip_role');
                 window.location.replace('./index.html');
                 return;
             }
@@ -295,8 +295,8 @@
 
                 // 401 — token yo'q / eskirgan
                 if (res.status === 401) {
-                    sessionStorage.removeItem('blip_jwt');
-                    sessionStorage.removeItem('blip_role');
+                    localStorage.removeItem('blip_jwt'); sessionStorage.removeItem('blip_jwt');
+                    localStorage.removeItem('blip_role'); sessionStorage.removeItem('blip_role');
                     window.location.replace('./index.html');
                     return;
                 }
@@ -384,8 +384,8 @@
                     cache: 'no-store'
                 });
                 if (res.status === 401) {
-                    sessionStorage.removeItem('blip_jwt');
-                    sessionStorage.removeItem('blip_role');
+                    localStorage.removeItem('blip_jwt'); sessionStorage.removeItem('blip_jwt');
+                    localStorage.removeItem('blip_role'); sessionStorage.removeItem('blip_role');
                     window.location.replace('./index.html');
                     return;
                 }
@@ -416,8 +416,8 @@
         // ============= LOGOUT =============
         function logout() {
             if (!confirm("Chiqishni tasdiqlaysizmi?")) return;
-            sessionStorage.removeItem('blip_jwt');
-            sessionStorage.removeItem('blip_role');
+            localStorage.removeItem('blip_jwt'); sessionStorage.removeItem('blip_jwt');
+            localStorage.removeItem('blip_role'); sessionStorage.removeItem('blip_role');
             window.location.replace('./index.html');
         }
 
