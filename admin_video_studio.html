@@ -62,6 +62,7 @@ async function guard(){
   const d=await r.json();
   if(!d.authenticated||d.role!=="admin"){location.replace("./multiverse.html");return;}
   document.body.style.visibility="visible";
+  await refreshMp4Availability();
  }catch(e){document.body.style.visibility="visible";document.body.innerHTML="<main style='max-width:600px;margin:15vh auto;padding:24px;color:white;font-family:system-ui'><h2>Admin tekshiruvi bajarilmadi</h2><p>Server bilan aloqa yo‘q. Keyinroq qayta urinib ko‘ring.</p><a href='admin.html'>Admin panelga qaytish</a></main>";}
 }
 document.body.style.visibility="hidden";guard();
@@ -88,6 +89,24 @@ $("generate").addEventListener("click",async()=>{
 
 const mp4Wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 function showMp4Status(message,error=false){$("mp4status").textContent=message;$("mp4status").style.display="block";$("mp4status").classList.toggle("error",error);}
+
+async function refreshMp4Availability(){
+ const btn=$("mp4generate");
+ try{
+  const r=await fetch(API_URL+"/api/admin/video-studio/status",{headers:{Authorization:"Bearer "+token},cache:"no-store"});
+  const d=await r.json();
+  if(!r.ok||!d.success)throw new Error(d.error||("HTTP "+r.status));
+  btn.disabled=!d.available;
+  if(d.available){
+   showMp4Status("✅ MP4 generator tayyor: "+d.provider+" · "+d.model+" · "+d.resolution+" · "+d.min_seconds+"–"+d.max_seconds+" soniya. Faqat bepul rejim ishlatiladi.");
+  }else{
+   showMp4Status("⛔ MP4 hozircha yopiq. "+(d.reason||"Server sozlamasini tekshiring."),true);
+  }
+ }catch(e){
+  btn.disabled=true;
+  showMp4Status("MP4 generator holatini tekshirib bo‘lmadi: "+e.message,true);
+ }
+}
 $("mp4generate").addEventListener("click",async()=>{
  const topic=$("topic").value.trim();
  if(!topic){showMp4Status("Avval video mavzusini kiriting.",true);return;}
