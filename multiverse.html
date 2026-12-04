@@ -203,52 +203,6 @@
         <div id="dbres"></div>
     </div>
 
-    <!-- VIDEO -->
-    <div class="tc" id="t-video">
-<div class="info">🎬 BLIP Videos — AI ssenariy va sahna rejalashtirish studiyasi. Bu bosqichda video fayl emas, video yaratishga tayyor ssenariy tayyorlanadi.</div>
-        <div class="card" id="blipVideoDirector">
-            <h2 style="font-size:18px;margin-bottom:10px">✨ Video Creator + AI Director</h2>
-            <label class="lbl" for="bvTopic">Video mavzusi</label>
-            <textarea id="bvTopic" maxlength="1200" placeholder="Masalan: Python dasturlashni 30 soniyada tushuntir..."></textarea>
-            <div class="ac-grid">
-              <div><label class="lbl" for="bvFormat">Format</label><select id="bvFormat"><option value="9:16">9:16 — Shorts / Reels</option><option value="16:9">16:9 — YouTube</option><option value="1:1">1:1 — Square</option></select></div>
-              <div><label class="lbl" for="bvLanguage">Til</label><select id="bvLanguage"><option>O‘zbekcha</option><option>English</option><option>Русский</option><option>Tojikcha</option></select></div>
-              <div><label class="lbl" for="bvDuration">Davomiyligi</label><select id="bvDuration"><option value="15">15 soniya</option><option value="30" selected>30 soniya</option><option value="60">60 soniya</option><option value="120">2 daqiqa</option></select></div>
-              <div><label class="lbl" for="bvStyle">Uslub</label><select id="bvStyle"><option>Cinematic</option><option>Realistic</option><option>Animation</option><option>Technology</option><option>Documentary</option></select></div>
-            </div>
-            <button class="btn" id="bvGenerate" type="button">🎥 AI Director — ssenariy yaratish</button>
-            <p id="bvStatus" class="ac-status" role="status" aria-live="polite"></p>
-            <div id="bvResult" class="result" hidden><div class="result-title">🎬 Tayyor ssenariy</div><pre id="bvOutput" class="result-text" style="white-space:pre-wrap;font:inherit"></pre><button class="btn btn-gold" id="bvCopy" type="button">📋 Ssenariyni nusxalash</button></div>
-        </div>
-        <div class="section-title">AI Director vositalari</div>
-        <div class="features">
-          <div class="feature"><b>📝 Script Writer</b><span>Hook, diktor matni va yakuniy chaqiriq.</span></div>
-          <div class="feature"><b>🎞 Storyboard</b><span>Sahnalar va davomiylik ketma-ketligi.</span></div>
-          <div class="feature"><b>📷 Camera Planner</b><span>Kadr, kamera harakati va tasvir promptlari.</span></div>
-        </div>
-        <div class="info">Haqiqiy AI video generatsiyasi, ovoz, montaj va loyiha kutubxonasi keyingi bosqichlarda ulanadi.</div>
-                <div class="info">🎬 Sahnani yozing. Har bir qator alohida sahna.</div>
-        <div class="card">
-            <textarea id="vtext" placeholder="Salom, Ustoz! 👋&#10;&#10;Rahmat! 💛"></textarea>
-            <label class="lbl">🎨 Rang uslubi</label>
-            <select id="vtheme">
-                <option value="dark">🌙 Dark</option>
-                <option value="gold">✨ Gold</option>
-                <option value="blue">💙 Blue</option>
-            </select>
-            <label class="lbl">⏱ Har bir sahna (soniya)</label>
-            <input type="number" id="vdur" value="3" min="1" max="10">
-            <button class="btn" onclick="vStart()">🎬 Videoni yasash</button>
-        </div>
-        <div class="canvas-wrap" style="background:#000;border-radius:12px;margin-bottom:12px;text-align:center">
-            <canvas id="vcanvas" width="720" height="1280" style="max-width:100%;height:auto;"></canvas>
-        </div>
-        <div id="vstatus" class="loading" style="display:none"></div>
-        <div id="vdownload" style="display:none">
-            <button class="btn btn-gold" onclick="vDownload()">📥 Videoni yuklab olish</button>
-        </div>
-    </div>
-
     <!-- MUSIQA -->
     <div class="tc" id="t-music">
         <div class="info">🎵 Artist ismi + qo'shiq nomi. YouTube link avtomatik topiladi!</div>
@@ -430,42 +384,6 @@ async function dbSub() {
         <div class="result" style="border-left-color:var(--gold)"><div class="result-title">⚖ Hakam</div><div class="result-text">${escapeHtml(judge)}</div></div>`;
 }
 
-// ============= VIDEO MAKER =============
-let vRecorder, vChunks = [], vBlob;
-async function vStart() {
-    const text = document.getElementById('vtext').value.trim();
-    if(!text) return alert("Matn kiriting!");
-    const lines = text.split('\n').filter(l => l.trim());
-    const canvas = document.getElementById('vcanvas');
-    const ctx = canvas.getContext('2d');
-    document.getElementById('vstatus').style.display = 'block';
-    document.getElementById('vstatus').innerText = "🎬 Video yozilmoqda...";
-    const stream = canvas.captureStream(30);
-    vRecorder = new MediaRecorder(stream, {mimeType:'video/webm'});
-    vChunks = [];
-    vRecorder.ondataavailable = e => vChunks.push(e.data);
-    vRecorder.onstop = () => {
-        vBlob = new Blob(vChunks, {type:'video/webm'});
-        document.getElementById('vdownload').style.display = 'block';
-        document.getElementById('vstatus').style.display = 'none';
-    };
-    vRecorder.start();
-    for(let line of lines) {
-        ctx.fillStyle = '#050510'; ctx.fillRect(0,0,720,1280);
-        ctx.fillStyle = '#fff'; ctx.font = 'bold 40px sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText(line, 360, 640);
-        await new Promise(r => setTimeout(r, 3000));
-    }
-    vRecorder.stop();
-}
-function vDownload() {
-    if(!vBlob) return;
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(vBlob);
-    a.download = 'blip-video.webm';
-    a.click();
-}
-
 // ============= MUSIQA =============
 let mFiles = [];
 function mUpload() {
@@ -534,7 +452,6 @@ document.addEventListener('DOMContentLoaded', () => {
     <script src="./blip-i18n.js?v=20261202-1" defer></script>
     <script src="./black-ai.js" defer></script>
     <script src="./account-center.js" defer></script>
-    <script src="./blip-videos.js" defer></script>
     <script id="blip-offline-register-v1">
       (() => {
         if ("serviceWorker" in navigator && location.protocol === "https:") {
