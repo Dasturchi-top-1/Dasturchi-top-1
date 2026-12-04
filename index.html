@@ -608,7 +608,7 @@
             };
 
             // Mavjud sessiyani tekshirish (avvalgi mantiq saqlangan)
-            const token = sessionStorage.getItem('blip_jwt');
+            const token = (localStorage.getItem('blip_jwt') || sessionStorage.getItem('blip_jwt'));
             const headers = {};
             if (token) headers['Authorization'] = `Bearer ${token}`;
             try {
@@ -634,7 +634,7 @@
 
 
         // ===== BLIP CAR INTELLIGENCE (guest access from index.html) =====
-        function ciHeaders(){const h={"Content-Type":"application/json"};const t=sessionStorage.getItem("blip_jwt");if(t)h.Authorization="Bearer "+t;return h;}
+        function ciHeaders(){const h={"Content-Type":"application/json"};const t=(localStorage.getItem("blip_jwt") || sessionStorage.getItem("blip_jwt"));if(t)h.Authorization="Bearer "+t;return h;}
         async function ciLoadUsage(){const box=$("ciUsage");try{const r=await fetch(API_URL+"/api/car-intelligence/usage",{headers:ciHeaders(),credentials:"include",cache:"no-store"});const d=await r.json();if(!r.ok)throw new Error(d.error||"Tekshirib bo‘lmadi");box.textContent=d.authenticated?"✅ Hisobga kirgansiz — qidiruv limiti yo‘q.":"🎟 Mehmon imkoniyatlari: "+d.remaining+"/3 ta qidiruv qoldi.";}catch(e){box.textContent="⚠️ "+e.message;}}
         async function ciSearch(){const car=$("ciCar").value.trim(),compare=$("ciCompare").value.trim(),out=$("ciResults"),btn=$("ciSearchButton");if(car.length<2)return showMsg("Avtomobil nomini kiriting.");btn.disabled=true;out.textContent="🚘 Avtomobil tahlil qilinmoqda...";try{const r=await fetch(API_URL+"/api/car-intelligence/search",{method:"POST",headers:ciHeaders(),credentials:"include",body:JSON.stringify({car:car,compare_with:compare})});const d=await r.json();if(!r.ok||!d.success)throw new Error(d.error||"Ma’lumot olinmadi");const x=d.data||{};out.replaceChildren();function add(tag,text){const e=document.createElement(tag);e.textContent=text;out.append(e);}add("h3",x.title||car);add("p",x.overview||"Ma’lumot topilmadi.");if(x.generation)add("p","Avlod / yillar: "+x.generation);if(Array.isArray(x.specs)&&x.specs.length){add("h4","⚙️ Texnik xususiyatlar");x.specs.forEach(v=>add("p",(v.label||"Xususiyat")+": "+(v.value||"Tasdiqlanmagan")));}if(x.engine){add("h4","🔧 Dvigatel va transmissiya");add("p",x.engine);}if(Array.isArray(x.structure)&&x.structure.length){add("h4","🧩 Tuzilishi");x.structure.forEach(v=>add("p",(v.part||"Qism")+": "+(v.function||"")));}if(x.facts){add("h4","💡 Faktlar");add("p",x.facts);}if(x.comparison){add("h4","⚖️ Taqqoslash");add("p",x.comparison);}add("p","AI yaratgan ma’lumot. Muhim texnik raqamlarni rasmiy ishlab chiqaruvchi manbasi bilan tekshiring.");await ciLoadUsage();}catch(e){out.textContent="❌ "+e.message;await ciLoadUsage();}finally{btn.disabled=false;}}
         ciLoadUsage();
