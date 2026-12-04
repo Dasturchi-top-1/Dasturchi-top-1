@@ -1,6 +1,6 @@
 (() => {
   const API = "https://saytim-uchun.onrender.com";
-  const token = () => sessionStorage.getItem("blip_jwt");
+  const token = () => (localStorage.getItem("blip_jwt") || sessionStorage.getItem("blip_jwt"));
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   }[c]));
