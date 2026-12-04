@@ -10,7 +10,7 @@
     <script>
     (async function adminGuard() {
         const API_URL = "https://saytim-uchun.onrender.com";
-        const token = sessionStorage.getItem('blip_jwt');
+        const token = (localStorage.getItem('blip_jwt') || sessionStorage.getItem('blip_jwt'));
 
         if (!token) {
             window.location.replace('./index.html');
@@ -270,7 +270,7 @@
         const API_URL = "https://saytim-uchun.onrender.com";
 
         function getToken() {
-            return sessionStorage.getItem('blip_jwt');
+            return (localStorage.getItem('blip_jwt') || sessionStorage.getItem('blip_jwt'));
         }
 
         function authHeaders() {
