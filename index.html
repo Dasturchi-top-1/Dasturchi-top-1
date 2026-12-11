@@ -252,6 +252,7 @@
 
 
 </style>
+    <link rel="stylesheet" href="./blip-books.css">
 </head>
 <body>
     <div class="bg"></div>
@@ -289,15 +290,20 @@
 
             <div class="msg" id="msgBox" role="status" aria-live="polite"></div>
 
-            <a href="https://saytim-uchun.onrender.com/api/auth/google" class="oauth-btn google-btn" id="googleBtn">
+            <div class="blip-book-shelf portal-book-shelf" aria-label="BLIP login kitoblari">
+            <a href="https://saytim-uchun.onrender.com/api/auth/google" class="oauth-btn google-btn blip-book" id="googleBtn">
                 <svg width="21" height="21" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.7c3.9-3.6 6-8.8 6-15z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.7-5.1c-1.8 1.2-4.1 2-6.8 2-5.2 0-9.6-3.5-11.2-8.2H5.9v5.3A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.8 27.8a12 12 0 0 1 0-7.6v-5.3H5.9a20 20 0 0 0 0 18.2z"/><path fill="#EA4335" d="M24 12.1c3 0 5.7 1 7.8 3.1l5.9-5.9C34.1 6 29.5 4 24 4A20 20 0 0 0 5.9 14.9l6.9 5.3c1.6-4.7 6-8.1 11.2-8.1z"/></svg>
                 <span>Google bilan kirish</span>
             </a>
-            <a href="https://saytim-uchun.onrender.com/api/auth/github" class="oauth-btn github-btn" id="githubBtn">
+            <a href="https://saytim-uchun.onrender.com/api/auth/github" class="oauth-btn github-btn blip-book" id="githubBtn">
                 <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
                 <span>GitHub bilan kirish</span>
             </a>
-            <button class="oauth-btn telegram-btn" id="telegramLoginStart" type="button"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21.6 4.2 18.4 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.8 13.6.9 12c-1.1-.3-1.1-1 .2-1.5L20.2 3c.9-.3 1.7.2 1.4 1.2Z" fill="currentColor"/></svg><span>Telegram bilan kirish</span></button>
+            <button class="oauth-btn telegram-btn blip-book" id="telegramLoginStart" type="button"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21.6 4.2 18.4 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.8 13.6.9 12c-1.1-.3-1.1-1 .2-1.5L20.2 3c.9-.3 1.7.2 1.4 1.2Z" fill="currentColor"/></svg><span>Telegram bilan kirish</span></button>
+            <a href="ai_login.html" class="blip-book ai-book" aria-label="BLIP Intelligence AI xizmatlarini ochish">
+              <strong>✦ BLIP INTELLIGENCE</strong><small>AI xizmatlariga kirish</small>
+            </a>
+            </div>
             <div id="telegramLoginPanel" class="telegram-login-panel" hidden>
               <p>1. Quyidagi maxfiy kalitni nusxalang. 2. Botga <b>/login KALIT</b> shaklida yuboring. 3. Bot bergan kodni shu yerga kiriting.</p>
               <label for="telegramLoginToken">Sayt bergan maxfiy kalit (10 daqiqa amal qiladi)</label>
