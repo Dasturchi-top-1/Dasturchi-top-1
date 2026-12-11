@@ -54,3 +54,12 @@
 #t-home .gc p{font-size:11px;line-height:1.45}
 @media(max-width:360px){#t-home.tc.active{gap:8px}#t-home .gc{padding:14px 10px 12px 15px;min-height:135px}}
 @media(prefers-reduced-motion:reduce){#t-home .gc{transition:none}#t-home .gc:hover{transform:none}}
+
+/* Portal javonini ortiqcha elementlardan toza saqlash */
+.portal-book-shelf .blip-book{animation:bookReveal .42s ease both}
+.portal-book-shelf .blip-book:nth-child(2){animation-delay:.06s}
+.portal-book-shelf .blip-book:nth-child(3){animation-delay:.12s}
+.portal-book-shelf .blip-book:nth-child(4){animation-delay:.18s}
+@keyframes bookReveal{from{opacity:0;transform:translateY(12px) rotateY(-8deg)}to{opacity:1;transform:translateY(0) rotateY(0)}}
+.portal-main .box .ai-link,.portal-main .box .ci-panel{display:none!important}
+@media(prefers-reduced-motion:reduce){.portal-book-shelf .blip-book{animation:none}}
