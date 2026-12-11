@@ -280,7 +280,6 @@
                 <span>BIG</span><span>LEGENDARY</span><span>INTELLIGENT</span><span>PIONEER</span>
             </div>
             <p class="brand-intro-uz">Katta · Afsonaviy · Aqlli · Yo‘l ochuvchi</p>
-            <button class="brand-intro-replay" id="brandReplay" type="button">↻ Qayta ko‘rish</button>
         </section>
         <p class="hint" id="hint">BLIP nomi va uning ma’nosi namoyon bo‘lmoqda.</p>
 
@@ -492,11 +491,6 @@
             stage.classList.add('brand-replay');
             window.setTimeout(() => setLamp(true), 4650);
         }
-        $('brandReplay').addEventListener('click', () => {
-            if (lit) setLamp(false);
-            startBrandIntro();
-        });
-
         // ===== Men haqimda paneli =====
         $('aboutToggle').addEventListener('click', () => {
             const button = $('aboutToggle');
