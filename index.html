@@ -90,6 +90,16 @@
         body.lit .box { opacity:1; transform:none; pointer-events:auto; }
         h2 { text-align:center; margin-bottom:10px; font-size:26px; font-weight:800; }
         .gradient-text { background:linear-gradient(90deg,var(--acc),var(--acc2),#ec4899); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+        /* ===== BLIP kompaniya brendi ===== */
+        .brand-lockup{margin:0 auto 18px;text-align:center;padding:4px 8px 13px;position:relative}
+        .brand-word{font-size:clamp(42px,12vw,58px);line-height:1;font-weight:950;font-style:italic;letter-spacing:.13em;padding-left:.13em;
+          color:#eaf6ff;text-shadow:0 0 9px #38bdf8,0 0 24px #2563eb,0 0 42px #1d4ed8}
+        .brand-expansion{margin-top:9px;color:#dbeafe;font-size:10px;font-weight:800;letter-spacing:.105em;line-height:1.5}
+        .brand-meaning{margin-top:5px;color:#93c5fd;font-size:11px;letter-spacing:.025em;line-height:1.5}
+        .brand-portal{display:inline-block;margin-top:11px;padding:5px 12px;border:1px solid #38bdf866;border-radius:999px;
+          color:#7dd3fc;background:rgba(14,116,144,.12);font-size:9px;font-weight:800;letter-spacing:.2em}
+        .brand-divider{width:72px;height:2px;margin:13px auto 0;border-radius:2px;background:linear-gradient(90deg,transparent,#38bdf8,#a5b4fc,transparent);box-shadow:0 0 12px #38bdf8}
+        @media(max-width:380px){.brand-expansion{font-size:9px;letter-spacing:.07em}.brand-meaning{font-size:10px}}
         .sub { color:var(--muted); font-size:14px; line-height:1.5; text-align:center; margin-bottom:18px; }
         .note { color:var(--muted); font-size:12px; line-height:1.5; text-align:center; margin-top:4px; }
         .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
@@ -289,7 +299,14 @@
         <p class="hint" id="hint">Samolyot uzoqdan yaqinlashmoqda. Ovoz tugmasi orqali effektni yoqing.</p>
 
         <section class="box" id="box" inert aria-hidden="true">
-            <h2 class="gradient-text">Blip Portal</h2>
+            <div class="brand-lockup" aria-label="BLIP: Big, Legendary, Intelligent, Pioneer">
+                <div class="brand-word">BLIP</div>
+                <p class="brand-expansion">BIG · LEGENDARY · INTELLIGENT · PIONEER</p>
+                <p class="brand-meaning">Katta · Afsonaviy · Aqlli · Yo‘l ochuvchi</p>
+                <span class="brand-portal">OFFICIAL PORTAL</span>
+                <div class="brand-divider" aria-hidden="true"></div>
+            </div>
+            <h2 class="gradient-text">BLIP PORTAL</h2>
             <p class="sub">Google yoki GitHub hisobingiz bilan kiring. Ism va parol kerak emas.</p>
 
 
