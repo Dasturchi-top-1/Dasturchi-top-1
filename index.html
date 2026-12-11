@@ -265,7 +265,6 @@
 <body>
     <div class="bg"></div>
     <div class="flash-layer"></div>
-    <div class="plane-impact" id="planeImpact" aria-hidden="true"><svg viewBox="0 0 1000 700" preserveAspectRatio="none"><g fill="none" class="glass-main"><path d="M500 350 500 0 470 80 500 140 540 35 M500 350 1000 70 820 130 760 95 690 210 M500 350 1000 350 850 330 790 380 690 350 M500 350 900 700 820 540 850 485 700 430 M500 350 500 700 470 560 520 500 500 430 M500 350 90 700 190 550 155 490 310 420 M500 350 0 350 160 320 220 365 330 340 M500 350 80 60 220 180 250 245 M500 350 430 250 380 220 400 160 M500 350 590 260 650 210 635 150 M500 350 420 430 350 480 330 550 M500 350 580 430 660 470 680 550 M500 350 570 350 610 310 660 320 710 275 M500 350 430 350 390 390 340 380 285 430"/></g><g fill="none" class="glass-fine"><path d="M500 350 450 300 420 275 395 230 M500 350 555 300 600 275 625 230 M500 350 455 405 425 450 410 500 M500 350 545 405 585 450 605 500 M500 350 480 250 465 210 470 170 M500 350 520 250 540 210 535 170 M500 350 330 290 285 260 250 220 M500 350 670 410 720 455 770 490"/></g></svg></div>
     <div class="page-transition" id="pageTransition" aria-hidden="true">
         <div class="transition-title"><strong>BLIP MULTIVERSE</strong><span>ENTERING A NEW WORLD</span></div>
     </div>
@@ -273,30 +272,17 @@
     <main class="scene">
       <div class="portal-layout">
         <div class="portal-main">
-        <section class="plane-stage" id="planeStage" aria-label="Blip Portal samolyot kirish animatsiyasi">
-            <div class="sky-glow" aria-hidden="true"></div>
-            <div class="cloud-bank cloud-back" aria-hidden="true"></div>
-            <div class="cloud-bank cloud-front" aria-hidden="true"></div>
-            <div class="plane-caption">BLIP PORTAL · FLIGHT SEQUENCE</div>
-            <div class="plane-horizon" aria-hidden="true"></div>
-            <div class="plane" id="plane" aria-hidden="true">
-                <svg viewBox="0 0 520 300" role="img" aria-label="Futuristik samolyot">
-                    <defs>
-                        <linearGradient id="planeBody" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8fafc"/><stop offset=".48" stop-color="#a5b4fc"/><stop offset="1" stop-color="#4338ca"/></linearGradient>
-                        <linearGradient id="planeWing" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c7d2fe"/><stop offset="1" stop-color="#3730a3"/></linearGradient>
-                    </defs>
-                    <path d="M260 18 282 126 467 218 460 244 280 205 270 278 250 278 240 205 60 244 53 218 238 126Z" fill="url(#planeWing)" stroke="#e0e7ff" stroke-width="5"/>
-                    <path d="M260 8 282 122 270 280 250 280 238 122Z" fill="url(#planeBody)" stroke="#eef2ff" stroke-width="4"/>
-                    <path d="M247 89 260 42 273 89 269 129 251 129Z" fill="#172554" stroke="#c7d2fe" stroke-width="3"/>
-                    <path d="M240 186 188 226 195 243 250 224 270 224 325 243 332 226 280 186Z" fill="#6366f1" stroke="#c7d2fe" stroke-width="4"/>
-                    <path d="M260 10 268 34 252 34Z" fill="#fff"/>
-                    <path d="M245 143 260 151 275 143" fill="none" stroke="#4338ca" stroke-width="5"/>
-                    <circle cx="260" cy="169" r="5" fill="#fff"/>
-                </svg>
+        <section class="brand-intro" id="brandIntro" aria-label="BLIP brend animatsiyasi">
+            <div class="brand-intro-kicker">OFFICIAL BRAND REVEAL</div>
+            <div class="brand-intro-word" aria-label="BLIP"><span>B</span><span>L</span><span>I</span><span>P</span></div>
+            <div class="brand-intro-rule" aria-hidden="true"></div>
+            <div class="brand-intro-meanings" aria-label="Big, Legendary, Intelligent, Pioneer">
+                <span>BIG</span><span>LEGENDARY</span><span>INTELLIGENT</span><span>PIONEER</span>
             </div>
-                        <button class="sound-toggle" id="soundToggle" type="button">🔊 Ovoz va qayta parvoz</button>
+            <p class="brand-intro-uz">Katta · Afsonaviy · Aqlli · Yo‘l ochuvchi</p>
+            <button class="brand-intro-replay" id="brandReplay" type="button">↻ Qayta ko‘rish</button>
         </section>
-        <p class="hint" id="hint">Samolyot uzoqdan yaqinlashmoqda. Ovoz tugmasi orqali effektni yoqing.</p>
+        <p class="hint" id="hint">BLIP nomi va uning ma’nosi namoyon bo‘lmoqda.</p>
 
         <section class="box" id="box" inert aria-hidden="true">
             <div class="brand-lockup" aria-label="BLIP: Big, Legendary, Intelligent, Pioneer">
@@ -495,52 +481,20 @@
         bindHoldButton('gasControl', () => { driveState.gas = true; }, () => { driveState.gas = false; });
         bindHoldButton('brakeControl', () => { driveState.brake = true; }, () => { driveState.brake = false; });
 
-        let planeSoundEnabled = false;
-        let planeAudioContext = null;
-        function playPlaneImpact() {
-            const ctx = planeAudioContext;
-            if (!planeSoundEnabled || !ctx || ctx.state !== "running") return;
-            try {
-                const length = Math.floor(ctx.sampleRate * .65);
-                const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
-                const data = buffer.getChannelData(0);
-                for (let i = 0; i < length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / length);
-                const noise = ctx.createBufferSource(); noise.buffer = buffer;
-                const filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 1700;
-                const gain = ctx.createGain(); gain.gain.setValueAtTime(.0001, ctx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(.22, ctx.currentTime + .025);
-                gain.gain.exponentialRampToValueAtTime(.0001, ctx.currentTime + .62);
-                noise.connect(filter); filter.connect(gain); gain.connect(ctx.destination); noise.start();
-                const impact = ctx.createOscillator(), impactGain = ctx.createGain();
-                impact.type = 'sine'; impact.frequency.setValueAtTime(105, ctx.currentTime);
-                impact.frequency.exponentialRampToValueAtTime(38, ctx.currentTime + .42);
-                impactGain.gain.setValueAtTime(.0001, ctx.currentTime);
-                impactGain.gain.exponentialRampToValueAtTime(.28, ctx.currentTime + .02);
-                impactGain.gain.exponentialRampToValueAtTime(.0001, ctx.currentTime + .48);
-                impact.connect(impactGain); impactGain.connect(ctx.destination); impact.start(); impact.stop(ctx.currentTime + .5);
-                noise.onended = () => {};
-            } catch (_) {}
-        }
-        function startPlaneIntro() {
-            const stage = $('planeStage'), impact = $('planeImpact');
-            stage.classList.remove('is-flying'); impact.classList.remove('is-cracked');
+        // ===== BLIP brend animatsiyasi =====
+        function startBrandIntro() {
+            const stage = $('brandIntro');
+            if (!stage) { setLamp(true); return; }
             setLamp(false);
+            if (REDUCED) { setLamp(true); return; }
+            stage.classList.remove('brand-replay');
             void stage.offsetWidth;
-            stage.classList.add('is-flying');
-            window.setTimeout(() => {
-                impact.classList.remove('is-cracked'); void impact.offsetWidth; impact.classList.add('is-cracked');
-                document.body.classList.remove('portal-impact'); void document.body.offsetWidth; document.body.classList.add('portal-impact');
-                playPlaneImpact();
-            }, 3500);
-            window.setTimeout(() => setLamp(true), REDUCED ? 1500 : 4400);
+            stage.classList.add('brand-replay');
+            window.setTimeout(() => setLamp(true), 4650);
         }
-        $('soundToggle').addEventListener('click', async () => {
-            const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            if (AudioCtx && !planeAudioContext) planeAudioContext = new AudioCtx();
-            if (planeAudioContext && planeAudioContext.state === "suspended") await planeAudioContext.resume().catch(() => {});
-            planeSoundEnabled = Boolean(planeAudioContext && planeAudioContext.state === "running");
-            $('soundToggle').textContent = planeSoundEnabled ? '🔊 Ovoz yoqildi · qayta parvoz' : '🔇 Ovoz mavjud emas · qayta urinish';
-            startPlaneIntro();
+        $('brandReplay').addEventListener('click', () => {
+            if (lit) setLamp(false);
+            startBrandIntro();
         });
 
         // ===== Men haqimda paneli =====
@@ -626,7 +580,7 @@
         // ===== Boshlanish =====
         window.addEventListener('DOMContentLoaded', async () => {
             if (REDUCED || lit) setLamp(true);
-            else startPlaneIntro();
+            else startBrandIntro();
 
             // Server uyg'onish ko'rsatkichi (Render bepul rejasida birinchi so'rov sekin)
             const srv = $('srv');
@@ -755,7 +709,7 @@
       })();
     </script>
     <script>
-      // Portal startup fallback: keep the login panel reachable if the intro script fails.
+      // Zaxira: asosiy animatsiya skripti ishlamasa ham login oynasi ochiladi.
       (() => {
         const revealPortal = () => {
           const box = document.getElementById("box");
@@ -763,34 +717,8 @@
           document.body.classList.add("lit");
           box.inert = false;
           box.setAttribute("aria-hidden", "false");
-          document.querySelectorAll(".drive-control").forEach(button => { button.disabled = false; });
         };
-        const startIntroFallback = () => {
-          const stage = document.getElementById("planeStage");
-          const plane = document.getElementById("plane");
-          if (stage && plane && !document.body.classList.contains("lit")) {
-            stage.classList.add("is-flying");
-            window.setTimeout(revealPortal, 4100);
-          } else {
-            revealPortal();
-          }
-        };
-        const soundButton = document.getElementById("soundToggle");
-        if (soundButton) soundButton.addEventListener("click", () => {
-          const stage = document.getElementById("planeStage");
-          if (stage) {
-            stage.classList.remove("is-flying");
-            void stage.offsetWidth;
-            stage.classList.add("is-flying");
-            window.setTimeout(revealPortal, 4100);
-          } else revealPortal();
-        });
-        if (document.readyState === "loading") {
-          document.addEventListener("DOMContentLoaded", startIntroFallback, { once: true });
-        } else {
-          startIntroFallback();
-        }
-        window.setTimeout(revealPortal, 6500);
+        window.setTimeout(revealPortal, 7000);
       })();
     </script>
     <script src="./blip-i18n.js?v=20261201-3" defer></script>
