@@ -5,6 +5,7 @@ export async function runGroup({ apiBase, question, modelIds }) {
   if (!Array.isArray(modelIds) || modelIds.length < 2) throw new Error("Kamida 2 ta AI model tanlang.");
   const response = await fetch(apiBase.replace(/\/$/, "") + "/api/blip-group/run", {
     method: "POST",
+    credentials: "include",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({ question, model_ids: modelIds })
   });
