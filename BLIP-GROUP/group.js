@@ -52,7 +52,7 @@ function renderModels() {
 }
 async function loadModels() {
   try {
-    const response = await fetch(API_BASE + "/api/blip-group/models", { headers: { Accept: "application/json" } });
+    const response = await fetch(API_BASE + "/api/blip-group/models", { credentials: "include", headers: { Accept: "application/json" } });
     if (!response.ok) throw new Error("API " + response.status);
     const data = await response.json();
     state.models = Array.isArray(data.models) ? data.models : [];
