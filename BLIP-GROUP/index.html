@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="BLIP GROUP — bir nechta AI model bilan hamkorlikda fikrlash maydoni.">
+  <title>BLIP GROUP</title>
+  <link rel="stylesheet" href="./group.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="BLIP GROUP bosh sahifa">
+      <span class="brand-mark">B</span><span>BLIP <b>GROUP</b></span>
+    </a>
+    <span class="status"><i id="serverDot"></i><span id="serverStatus">Server tekshirilmoqda</span></span>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span></span> MULTI-AI COLLABORATION</div>
+      <h1>Bir savol.<br><span>Bir nechta aql.</span><br>Yagona xulosa.</h1>
+      <p>Bir nechta AI model fikr bildiradi, javoblar tahlil qilinadi va Black AI yakuniy xulosani tayyorlaydi.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <div><span class="step">01 / MODELLAR</span><h2>AI jamoasini tanlang</h2></div>
+        <span class="counter" id="selectedCount">0 tanlandi</span>
+      </div>
+      <p class="muted">Ro‘yxat OpenRouter orqali serverdan olinadi. Bepul modellar mavjudligi va limitlari o‘zgarishi mumkin.</p>
+      <div class="model-grid" id="modelList">
+        <div class="empty-state">AI modellari serverdan yuklanmoqda…</div>
+      </div>
+      <div class="section-head question-head">
+        <div><span class="step">02 / SAVOL</span><h2>Kengashga savol bering</h2></div>
+      </div>
+      <label class="sr-only" for="question">Savolingiz</label>
+      <textarea id="question" rows="4" maxlength="5000" placeholder="Savolingizni shu yerga yozing…"></textarea>
+      <div class="actions">
+        <span class="muted" id="questionHint">Kamida 2 ta model tanlang.</span>
+        <button id="runBtn" type="button" disabled>AI jamoasini ishga tushirish <span>↗</span></button>
+      </div>
+    </section>
+
+    <section class="results" id="results" aria-live="polite" hidden>
+      <div class="section-head"><div><span class="step">03 / NATIJALAR</span><h2>AI javoblari</h2></div></div>
+      <div id="answerGrid" class="answer-grid"></div>
+      <article class="black-result" id="blackResult" hidden>
+        <div class="black-heading"><span class="black-icon">B</span><div><span class="step">FINAL SYNTHESIS</span><h2>Black AI 1.0 xulosasi</h2></div></div>
+        <div id="conclusion"></div>
+      </article>
+    </section>
+
+    <footer>BLIP GROUP <span>·</span> Big. Legendary. Intelligent. Pioneer.</footer>
+  </main>
+  <script>window.BLIP_GROUP_CONFIG = { apiBase: "https://saytim-uchun.onrender.com" };</script>
+  <script type="module" src="./group.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BLIP GROUP model response",
+  "type": "object",
+  "required": ["models"],
+  "properties": {
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "type": "string", "description": "OpenRouter model ID supplied by backend" },
+          "name": { "type": "string" },
+          "icon": { "type": "string" },
+          "free": { "type": "boolean" }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}
