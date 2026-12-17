@@ -246,6 +246,17 @@
         </div>
 
 
+
+        <div class="list-card">
+            <div class="list-title">💎 BLIP Olmos — foydalanuvchi balanslari</div>
+            <div class="grid" style="margin:0 0 12px;">
+                <div class="stat-card"><div class="stat-num" id="olmosTotalUsers">—</div><div class="stat-lbl">Hisoblar</div></div>
+                <div class="stat-card"><div class="stat-num" id="olmosTotalAmount">—</div><div class="stat-lbl">Jami Olmos</div></div>
+            </div>
+            <input id="olmosSearch" type="text" placeholder="Username bo‘yicha qidirish..." oninput="filterOlmosUsers()" style="width:100%;padding:12px;border-radius:10px;border:1px solid var(--brd);background:var(--bg);color:var(--text);margin-bottom:12px;">
+            <div id="olmosWalletList"><div class="loading">Olmos ma’lumotlari yuklanmoqda...</div></div>
+        </div>
+
         <div class="monitor-card">
             <div class="monitor-title">👁️ BLIP MONITOR · Sayt faolligi</div>
             <div class="monitor-count"><span id="monitorOnline">—</span> <span class="monitor-muted">onlayn</span></div>
@@ -344,6 +355,38 @@
         }
 
 
+
+        // ============= BLIP OLMOS ADMIN =============
+        let olmosUsersCache = [];
+        async function loadOlmosWallets() {
+            const box = document.getElementById('olmosWalletList');
+            try {
+                const res = await fetch(`${API_URL}/api/admin/olmos`, {
+                    method: 'GET', headers: { 'Authorization': `Bearer ${getToken()}` }, cache: 'no-store'
+                });
+                if (res.status === 401) { window.location.replace('./index.html'); return; }
+                if (res.status === 403) throw new Error('Admin huquqi yo‘q.');
+                if (!res.ok) throw new Error('Olmos API: ' + res.status);
+                const data = await res.json();
+                if (!data.success) throw new Error(data.error || 'Ma’lumot olinmadi');
+                olmosUsersCache = data.users || [];
+                document.getElementById('olmosTotalUsers').textContent = Number(data.total_users || 0).toLocaleString('uz-UZ');
+                document.getElementById('olmosTotalAmount').textContent = Number(data.total_olmos || 0).toLocaleString('uz-UZ');
+                filterOlmosUsers();
+            } catch (e) {
+                box.innerHTML = '<p class="monitor-muted">Olmos ro‘yxati hozircha mavjud emas: ' + escapeHtml(e.message) + '</p>';
+            }
+        }
+        function filterOlmosUsers() {
+            const box = document.getElementById('olmosWalletList');
+            const query = (document.getElementById('olmosSearch').value || '').trim().toLowerCase().replace(/^@/, '');
+            const rows = olmosUsersCache.filter(u => String(u.username || '').toLowerCase().includes(query));
+            box.innerHTML = rows.length ? rows.map(u =>
+                '<div class="user-item"><span>👤 @' + escapeHtml(u.username) + '</span>' +
+                '<b>💎 ' + Number(u.balance || 0).toLocaleString('uz-UZ') + '</b></div>'
+            ).join('') : '<p class="monitor-muted">Mos foydalanuvchi topilmadi.</p>';
+        }
+
         // ============= BLIP MONITOR =============
         function monitorPageName(page) {
             const names = {
@@ -423,9 +466,11 @@
         // ============= ISHGA TUSHIRISH =============
         document.addEventListener('DOMContentLoaded', () => {
             loadStats();
+            loadOlmosWallets();
             loadMonitor();
             // Har 30 soniyada statistika yangilanadi
             setInterval(loadStats, 60000);
+            setInterval(loadOlmosWallets, 60000);
             setInterval(loadMonitor, 30000);
         });
     </script>
